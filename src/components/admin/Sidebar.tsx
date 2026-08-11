@@ -4,23 +4,27 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
+  Home,
   FolderKanban,
   Layers,
   User,
   Mail,
   Award,
   Sparkles,
+  Settings,
 } from "lucide-react";
 import LogoutButton from "./LogoutButton";
 
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/home", label: "Accueil", icon: Home },
   { href: "/admin/projects", label: "Projets", icon: FolderKanban },
   { href: "/admin/skills", label: "Compétences", icon: Layers },
   { href: "/admin/certifications", label: "Certifications", icon: Award },
   { href: "/admin/services", label: "Services", icon: Sparkles },
   { href: "/admin/about", label: "À propos", icon: User },
   { href: "/admin/messages", label: "Messages", icon: Mail },
+  { href: "/admin/settings", label: "Paramètres", icon: Settings },
 ];
 
 export default function Sidebar() {
