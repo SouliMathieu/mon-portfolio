@@ -16,8 +16,8 @@ model Project {
   categoryEn    String
   descriptionFr String          @db.Text
   descriptionEn String          @db.Text
-  demoUrl       String?
-  codeUrl       String?
+  demoUrl       String?         @db.Text
+  codeUrl       String?         @db.Text
   featured      Boolean         @default(false)
   order         Int             @default(0)
   images        ProjectImage[]
@@ -28,7 +28,7 @@ model Project {
 
 model ProjectImage {
   id        Int     @id @default(autoincrement())
-  url       String
+  url       String  @db.Text
   altFr     String?
   altEn     String?
   order     Int     @default(0)
@@ -45,7 +45,6 @@ model SkillBlock {
   descriptionEn String       @db.Text
   order         Int          @default(0)
   technologies  Technology[]
-  
 }
 
 model Technology {
@@ -55,7 +54,7 @@ model Technology {
   skillBlock   SkillBlock  @relation(fields: [skillBlockId], references: [id], onDelete: Cascade)
   skillBlockId Int
   projects     Project[]
-  
+
   @@unique([name, skillBlockId])
 }
 
@@ -72,8 +71,8 @@ model AboutContent {
   location     String
   photoUrl     String?
   updatedAt    DateTime @updatedAt
-  titleFr       String   @default("")
-  titleEn       String   @default("")
+  titleFr      String   @default("")
+  titleEn      String   @default("")
 }
 
 model HeroContent {
@@ -101,6 +100,7 @@ model Admin {
   email    String @unique
   password String
 }
+
 model Certification {
   id      Int      @id @default(autoincrement())
   titleFr String
@@ -111,6 +111,7 @@ model Certification {
   fileUrl String?
   order   Int      @default(0)
 }
+
 model Service {
   id            Int    @id @default(autoincrement())
   titleFr       String

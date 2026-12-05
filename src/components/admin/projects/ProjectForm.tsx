@@ -5,321 +5,156 @@ import { useTransition } from "react";
 import TechnologySelect from "./TechnologySelect";
 import ImageDropzone from "./ImageDropzone";
 import { slugify } from "@/lib/slugify";
+import type { ProjectActionResult } from "@/lib/validations/project";
 
-type Technology = {
-  id: number;
-  name: string;
-  skillBlockTitle: string;
-};
-
-type ExistingImage = {
-  id: number;
-  url: string;
-};
-
+type Technology = { id: number; name: string; skillBlockTitle: string };
+type ExistingImage = { id: number; url: string };
 type ProjectFormInitialData = {
-  id: number;
-  slug: string;
-  titleFr: string;
-  titleEn: string;
-  categoryFr: string;
-  categoryEn: string;
-  descriptionFr: string;
-  descriptionEn: string;
-  demoUrl: string | null;
-  codeUrl: string | null;
-  featured: boolean;
-  technologyIds: number[];
-  images: ExistingImage[];
+  id: number; slug: string; titleFr: string; titleEn: string;
+  categoryFr: string; categoryEn: string; descriptionFr: string;
+  descriptionEn: string; demoUrl: string | null; codeUrl: string | null;
+  featured: boolean; technologyIds: number[]; images: ExistingImage[];
 };
-
 type ProjectFormProps = {
-  mode: "create" | "edit";
-  technologies: Technology[];
+  mode: "create" | "edit"; technologies: Technology[];
   initialData?: ProjectFormInitialData;
-  onSubmitAction: (formData: FormData) => Promise<void>;
+  onSubmitAction: (formData: FormData) => Promise<ProjectActionResult>;
 };
 
 const CATEGORY_OPTIONS = [
-  { fr: "GeoAI", en: "GeoAI" },
-  { fr: "SIG", en: "GIS" },
-  { fr: "Web", en: "Web" },
-  { fr: "Mobile", en: "Mobile" },
-  { fr: "Desktop", en: "Desktop" },
-  { fr: "Télédétection", en: "Remote Sensing" },
+  { fr: "GeoAI", en: "GeoAI" }, { fr: "SIG", en: "GIS" },
+  { fr: "Web", en: "Web" }, { fr: "Mobile", en: "Mobile" },
+  { fr: "Desktop", en: "Desktop" }, { fr: "Télédétection", en: "Remote Sensing" },
 ];
 
-export default function ProjectForm({
-  mode,
-  technologies,
-  initialData,
-  onSubmitAction,
-}: ProjectFormProps) {
+export default function ProjectForm({ mode, technologies, initialData, onSubmitAction }: ProjectFormProps) {
   const [isPending, startTransition] = useTransition();
-
   const [titleFr, setTitleFr] = useState(initialData?.titleFr ?? "");
   const [titleEn, setTitleEn] = useState(initialData?.titleEn ?? "");
   const [slug, setSlug] = useState(initialData?.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(mode === "edit");
-  const [categoryFr, setCategoryFr] = useState(
-    initialData?.categoryFr ?? CATEGORY_OPTIONS[0].fr
-  );
-  const [descriptionFr, setDescriptionFr] = useState(
-    initialData?.descriptionFr ?? ""
-  );
-  const [descriptionEn, setDescriptionEn] = useState(
-    initialData?.descriptionEn ?? ""
-  );
+  const [categoryFr, setCategoryFr] = useState(initialData?.categoryFr ?? CATEGORY_OPTIONS[0].fr);
+  const [descriptionFr, setDescriptionFr] = useState(initialData?.descriptionFr ?? "");
+  const [descriptionEn, setDescriptionEn] = useState(initialData?.descriptionEn ?? "");
   const [demoUrl, setDemoUrl] = useState(initialData?.demoUrl ?? "");
   const [codeUrl, setCodeUrl] = useState(initialData?.codeUrl ?? "");
   const [featured, setFeatured] = useState(initialData?.featured ?? false);
-  const [technologyIds, setTechnologyIds] = useState<number[]>(
-    initialData?.technologyIds ?? []
-  );
-
-  const [existingImages, setExistingImages] = useState<ExistingImage[]>(
-    initialData?.images ?? []
-  );
+  const [technologyIds, setTechnologyIds] = useState<number[]>(initialData?.technologyIds ?? []);
+  const [existingImages, setExistingImages] = useState<ExistingImage[]>(initialData?.images ?? []);
   const [deletedImageIds, setDeletedImageIds] = useState<number[]>([]);
   const [newFiles, setNewFiles] = useState<File[]>([]);
-
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
-  const handleTitleFrChange = (value: string) => {
-    setTitleFr(value);
-    if (!slugTouched) {
-      setSlug(slugify(value));
-    }
-  };
+  const inputClass = "w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-sm text-[#F4F6F8] outline-none focus:border-[#4DFFA0] transition-colors";
+  const labelClass = "block text-sm text-[#F4F6F8]/80 mb-1.5";
 
-  const handleRemoveExistingImage = (id: number) => {
-    setExistingImages((prev) => prev.filter((img) => img.id !== id));
-    setDeletedImageIds((prev) => [...prev, id]);
-  };
+  const fieldError = (field: string) => fieldErrors[field] ? <p className="mt-1 text-xs text-red-400" role="alert">{fieldErrors[field]}</p> : null;
 
-  const handleSetCover = (id: number) => {
-    setExistingImages((prev) => {
-      const target = prev.find((img) => img.id === id);
-      if (!target) return prev;
-      return [target, ...prev.filter((img) => img.id !== id)];
-    });
-  };
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
     setError("");
-
-    if (!titleFr.trim() || !titleEn.trim() || !slug.trim()) {
-      setError("Merci de remplir au moins les titres FR/EN et le slug.");
-      return;
-    }
-
-    const categoryEn =
-      CATEGORY_OPTIONS.find((c) => c.fr === categoryFr)?.en ?? categoryFr;
-
-    const formData = new FormData();
-    formData.set("slug", slug.trim());
-    formData.set("titleFr", titleFr.trim());
-    formData.set("titleEn", titleEn.trim());
-    formData.set("categoryFr", categoryFr);
-    formData.set("categoryEn", categoryEn);
-    formData.set("descriptionFr", descriptionFr);
-    formData.set("descriptionEn", descriptionEn);
-    formData.set("demoUrl", demoUrl.trim());
-    formData.set("codeUrl", codeUrl.trim());
-    formData.set("featured", featured ? "on" : "off");
-    formData.set(
-      "imageOrderIds",
-      JSON.stringify(existingImages.map((img) => img.id))
-    );
-    technologyIds.forEach((id) =>
-      formData.append("technologyIds", String(id))
-    );
-    deletedImageIds.forEach((id) =>
-      formData.append("deleteImageIds", String(id))
-    );
-    newFiles.forEach((file) => formData.append("images", file));
+    setFieldErrors({});
+    const categoryEn = CATEGORY_OPTIONS.find((item) => item.fr === categoryFr)?.en ?? categoryFr;
+    const data = new FormData();
+    data.set("slug", slug.trim());
+    data.set("titleFr", titleFr.trim());
+    data.set("titleEn", titleEn.trim());
+    data.set("categoryFr", categoryFr);
+    data.set("categoryEn", categoryEn);
+    data.set("descriptionFr", descriptionFr);
+    data.set("descriptionEn", descriptionEn);
+    data.set("demoUrl", demoUrl.trim());
+    data.set("codeUrl", codeUrl.trim());
+    data.set("featured", featured ? "on" : "off");
+    data.set("imageOrderIds", JSON.stringify(existingImages.map((image) => image.id)));
+    technologyIds.forEach((id) => data.append("technologyIds", String(id)));
+    deletedImageIds.forEach((id) => data.append("deleteImageIds", String(id)));
+    newFiles.forEach((file) => data.append("images", file));
 
     startTransition(async () => {
       try {
-        await onSubmitAction(formData);
+        const result = await onSubmitAction(data);
+        if (result.success) {
+          window.location.assign("/admin/projects");
+          return;
+        }
+        setError(result.formError ?? "Vérifie les champs signalés.");
+        setFieldErrors(result.fieldErrors ?? {});
+        if (result.code === "UNAUTHENTICATED") window.location.assign("/admin/login");
       } catch {
-        setError(
-          "Une erreur est survenue lors de l'enregistrement. Réessaie."
-        );
+        setError("Une erreur inattendue est survenue. Actualise la page et réessaie.");
       }
     });
   };
 
-  const inputClass =
-    "w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-sm text-[#F4F6F8] outline-none focus:border-[#4DFFA0] transition-colors";
-  const labelClass = "block text-sm text-[#F4F6F8]/80 mb-1.5";
-
   return (
-    <form onSubmit={handleSubmit} className="space-y-8 max-w-3xl">
-      {/* Titres FR/EN */}
+    <form onSubmit={handleSubmit} className="space-y-8 max-w-3xl" noValidate>
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className={labelClass}>Titre (FR)</label>
-          <input
-            type="text"
-            value={titleFr}
-            onChange={(e) => handleTitleFrChange(e.target.value)}
-            required
-            className={inputClass}
-          />
+          <label htmlFor="titleFr" className={labelClass}>Titre (FR)</label>
+          <input id="titleFr" value={titleFr} onChange={(event) => { setTitleFr(event.target.value); if (!slugTouched) setSlug(slugify(event.target.value)); }} aria-invalid={Boolean(fieldErrors.titleFr)} className={inputClass} />
+          {fieldError("titleFr")}
         </div>
         <div>
-          <label className={labelClass}>Titre (EN)</label>
-          <input
-            type="text"
-            value={titleEn}
-            onChange={(e) => setTitleEn(e.target.value)}
-            required
-            className={inputClass}
-          />
+          <label htmlFor="titleEn" className={labelClass}>Titre (EN)</label>
+          <input id="titleEn" value={titleEn} onChange={(event) => setTitleEn(event.target.value)} aria-invalid={Boolean(fieldErrors.titleEn)} className={inputClass} />
+          {fieldError("titleEn")}
         </div>
       </div>
-
-      {/* Slug */}
       <div>
-        <label className={labelClass}>
-          Slug (URL){" "}
-          <span className="text-[#F4F6F8]/40 font-[var(--font-ibm-plex-mono)] text-xs">
-            /projects/{slug || "..."}
-          </span>
-        </label>
-        <input
-          type="text"
-          value={slug}
-          onChange={(e) => {
-            setSlug(slugify(e.target.value));
-            setSlugTouched(true);
-          }}
-          required
-          className={inputClass}
-        />
+        <label htmlFor="slug" className={labelClass}>Adresse du projet (slug) <span className="text-[#F4F6F8]/40 text-xs">/projects/{slug || "..."}</span></label>
+        <input id="slug" value={slug} onChange={(event) => { setSlug(slugify(event.target.value)); setSlugTouched(true); }} aria-invalid={Boolean(fieldErrors.slug)} className={inputClass} />
+        {fieldError("slug")}
       </div>
-
-      {/* Catégorie */}
       <div>
-        <label className={labelClass}>Catégorie</label>
-        <select
-          value={categoryFr}
-          onChange={(e) => setCategoryFr(e.target.value)}
-          className={inputClass}
-        >
-          {CATEGORY_OPTIONS.map((c) => (
-            <option key={c.fr} value={c.fr}>
-              {c.fr}
-            </option>
-          ))}
+        <label htmlFor="categoryFr" className={labelClass}>Catégorie</label>
+        <select id="categoryFr" value={categoryFr} onChange={(event) => setCategoryFr(event.target.value)} className={inputClass}>
+          {CATEGORY_OPTIONS.map((item) => <option key={item.fr} value={item.fr}>{item.fr}</option>)}
         </select>
       </div>
-
-      {/* Descriptions FR/EN */}
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className={labelClass}>Description (FR)</label>
-          <textarea
-            value={descriptionFr}
-            onChange={(e) => setDescriptionFr(e.target.value)}
-            rows={5}
-            required
-            className={inputClass}
-          />
+          <label htmlFor="descriptionFr" className={labelClass}>Description (FR)</label>
+          <textarea id="descriptionFr" value={descriptionFr} onChange={(event) => setDescriptionFr(event.target.value)} rows={5} aria-invalid={Boolean(fieldErrors.descriptionFr)} className={inputClass} />
+          {fieldError("descriptionFr")}
         </div>
         <div>
-          <label className={labelClass}>Description (EN)</label>
-          <textarea
-            value={descriptionEn}
-            onChange={(e) => setDescriptionEn(e.target.value)}
-            rows={5}
-            required
-            className={inputClass}
-          />
+          <label htmlFor="descriptionEn" className={labelClass}>Description (EN)</label>
+          <textarea id="descriptionEn" value={descriptionEn} onChange={(event) => setDescriptionEn(event.target.value)} rows={5} aria-invalid={Boolean(fieldErrors.descriptionEn)} className={inputClass} />
+          {fieldError("descriptionEn")}
         </div>
       </div>
-
-      {/* Liens */}
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className={labelClass}>Lien démo (optionnel)</label>
-          <input
-            type="url"
-            value={demoUrl}
-            onChange={(e) => setDemoUrl(e.target.value)}
-            placeholder="https://..."
-            className={inputClass}
-          />
+          <label htmlFor="demoUrl" className={labelClass}>Lien de démonstration (facultatif)</label>
+          <input id="demoUrl" type="url" value={demoUrl} onChange={(event) => setDemoUrl(event.target.value)} placeholder="https://" aria-invalid={Boolean(fieldErrors.demoUrl)} className={inputClass} />
+          {fieldError("demoUrl")}
         </div>
         <div>
-          <label className={labelClass}>Lien code source (optionnel)</label>
-          <input
-            type="url"
-            value={codeUrl}
-            onChange={(e) => setCodeUrl(e.target.value)}
-            placeholder="https://github.com/..."
-            className={inputClass}
-          />
+          <label htmlFor="codeUrl" className={labelClass}>Lien du code source (facultatif)</label>
+          <input id="codeUrl" type="url" value={codeUrl} onChange={(event) => setCodeUrl(event.target.value)} placeholder="https://github.com/..." aria-invalid={Boolean(fieldErrors.codeUrl)} className={inputClass} />
+          {fieldError("codeUrl")}
         </div>
       </div>
-
-      {/* Featured */}
       <label className="flex items-center gap-3 cursor-pointer w-fit">
-        <input
-          type="checkbox"
-          checked={featured}
-          onChange={(e) => setFeatured(e.target.checked)}
-          className="w-4 h-4 rounded accent-[#4DFFA0]"
-        />
-        <span className="text-sm text-[#F4F6F8]">
-          Mettre en vedette (affiché en avant sur la page Projets)
-        </span>
+        <input type="checkbox" checked={featured} onChange={(event) => setFeatured(event.target.checked)} className="w-4 h-4 rounded accent-[#4DFFA0]" />
+        <span className="text-sm text-[#F4F6F8]">Mettre en avant sur la page des projets</span>
       </label>
-
-      {/* Technologies */}
       <div>
         <label className={labelClass}>Technologies utilisées</label>
-        <TechnologySelect
-          technologies={technologies}
-          selectedIds={technologyIds}
-          onChange={setTechnologyIds}
-        />
+        <TechnologySelect technologies={technologies} selectedIds={technologyIds} onChange={setTechnologyIds} />
+        {fieldError("technologyIds")}
       </div>
-
-      {/* Images */}
       <div>
-        <label className={labelClass}>Images du projet</label>
-        <ImageDropzone
-          existingImages={existingImages}
-          onRemoveExisting={handleRemoveExistingImage}
-          onSetCover={handleSetCover}
-          newFiles={newFiles}
-          onAddFiles={(files) => setNewFiles((prev) => [...prev, ...files])}
-          onRemoveNewFile={(index) =>
-            setNewFiles((prev) => prev.filter((_, i) => i !== index))
-          }
-        />
+        <span className={labelClass}>Images du projet</span>
+        <ImageDropzone existingImages={existingImages} onRemoveExisting={(id) => { setExistingImages((previous) => previous.filter((image) => image.id !== id)); setDeletedImageIds((previous) => [...previous, id]); }} onSetCover={(id) => setExistingImages((previous) => { const target = previous.find((image) => image.id === id); return target ? [target, ...previous.filter((image) => image.id !== id)] : previous; })} newFiles={newFiles} onAddFiles={(files) => setNewFiles((previous) => [...previous, ...files])} onRemoveNewFile={(index) => setNewFiles((previous) => previous.filter((_, current) => current !== index))} />
+        {fieldError("images")}
       </div>
-
-      {error && (
-        <p className="text-sm text-red-400 font-[var(--font-ibm-plex-mono)]">
-          {error}
-        </p>
-      )}
-
+      {error && <p className="text-sm text-red-400" role="alert" aria-live="assertive">{error}</p>}
       <div className="flex items-center gap-3 pt-2">
-        <button
-          type="submit"
-          disabled={isPending}
-          className="px-6 py-2.5 rounded-full bg-[#4DFFA0] text-[#1B2838] text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
-        >
-          {isPending
-            ? "Enregistrement..."
-            : mode === "create"
-              ? "Créer le projet"
-              : "Enregistrer les modifications"}
+        <button type="submit" disabled={isPending} className="px-6 py-2.5 rounded-full bg-[#4DFFA0] text-[#1B2838] text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50">
+          {isPending ? "Enregistrement..." : mode === "create" ? "Créer le projet" : "Enregistrer les modifications"}
         </button>
       </div>
     </form>
