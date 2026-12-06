@@ -44,7 +44,7 @@ jobs:
       - name: Installer Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Installer les dépendances
@@ -88,7 +88,7 @@ jobs:
       - name: Installer Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Installer les dépendances
@@ -113,6 +113,6 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm test
 
-      - name: Compiler le site
+      - name: Compiler le site avec Webpack
         if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.schema.outcome == 'success' }}
-        run: npm run build
+        run: npm run build -- --webpack
