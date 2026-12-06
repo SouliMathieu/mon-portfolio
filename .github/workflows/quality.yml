@@ -12,28 +12,69 @@ on:
 permissions:
   contents: read
 
+# Les deux jobs disposent chacun de leur propre base jetable.
+# Le contrôle des migrations reste bloquant et indépendant du contrôle du code.
 jobs:
+  migrations:
+    name: Historique Prisma sur MariaDB
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      mariadb:
+        image: mariadb:11.8.9
+        env:
+          MARIADB_ROOT_PASSWORD: ci-only-password
+          MARIADB_DATABASE: portfolio_ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+
+    env:
+      DATABASE_URL: mysql://root:ci-only-password@127.0.0.1:3306/portfolio_ci
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Installer les dépendances
+        id: install
+        run: npm ci
+
+      - name: Appliquer toutes les migrations historiques
+        run: npx prisma migrate deploy
+
   quality:
     name: Lint, types, tests et build
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
     services:
-      mysql:
-        image: mysql:8.0
+      mariadb:
+        image: mariadb:11.8.9
         env:
-          MYSQL_ROOT_PASSWORD: root
-          MYSQL_DATABASE: portfolio_ci
+          MARIADB_ROOT_PASSWORD: ci-only-password
+          MARIADB_DATABASE: portfolio_ci
         ports:
           - 3306:3306
         options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
           --health-interval=10s
           --health-timeout=5s
-          --health-retries=10
+          --health-retries=12
 
     env:
-      DATABASE_URL: mysql://root:root@127.0.0.1:3306/portfolio_ci
+      DATABASE_URL: mysql://root:ci-only-password@127.0.0.1:3306/portfolio_ci
       NEXTAUTH_SECRET: ci-only-not-a-real-secret
       CLOUDINARY_CLOUD_NAME: ci-placeholder
       CLOUDINARY_API_KEY: "000000000000000"
@@ -51,19 +92,27 @@ jobs:
           cache: npm
 
       - name: Installer les dépendances
+        id: install
         run: npm ci
 
-      - name: Préparer la base MySQL de test
-        run: npx prisma migrate deploy
+      # Uniquement sur la base vide et temporaire du runner.
+      # Ne valide pas les migrations, contrôlées par le job migrations.
+      - name: Initialiser le schéma de test depuis Prisma
+        id: schema
+        run: npx prisma db push --skip-generate
 
       - name: Vérifier ESLint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run lint
 
       - name: Vérifier TypeScript
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run typecheck
 
       - name: Exécuter les tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm test
 
       - name: Compiler le site
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.schema.outcome == 'success' }}
         run: npm run build
