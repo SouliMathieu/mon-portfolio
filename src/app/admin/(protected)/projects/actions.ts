@@ -3,14 +3,13 @@
 import { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
-import { cloudinary, uploadBuffer } from "@/lib/cloudinary";
+import { cloudinary } from "@/lib/cloudinary";
+import { issueUploads, resolveUploads } from "@/lib/project-uploads";
+import { MAX_IMAGES, type UploadTicket } from "@/lib/project-upload-ticket";
 import { prisma } from "@/lib/prisma";
 import { getProjectFieldErrors, projectFieldsSchema, type ProjectActionResult } from "@/lib/validations/project";
 
-const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
-const MAX_TOTAL_SIZE = 20 * 1024 * 1024;
-const MAX_IMAGES = 8;
-const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
 
 function text(data: FormData, key: string): string {
   const value = data.get(key);
@@ -33,28 +32,34 @@ function parseFields(data: FormData) {
   });
 }
 
-function detectImageType(bytes: Uint8Array): string | null {
-  if (bytes.length >= 3 && bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255) return "image/jpeg";
-  if (bytes.length >= 8 && bytes[0] === 137 && bytes[1] === 80 && bytes[2] === 78 && bytes[3] === 71 && bytes[4] === 13 && bytes[5] === 10 && bytes[6] === 26 && bytes[7] === 10) return "image/png";
-  if (bytes.length >= 12 && String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" && String.fromCharCode(...bytes.slice(8, 12)) === "WEBP") return "image/webp";
-  return null;
+// Le navigateur ne transmet plus de fichiers à Hostinger.
+function decodePayload(payload: string): FormData {
+  if (typeof payload !== "string" || payload.length > 200000) throw new Error("Requête invalide.");
+  const entries: unknown = JSON.parse(payload);
+  if (!Array.isArray(entries) || entries.length > 150) throw new Error("Requête invalide.");
+  const data = new FormData();
+  for (const entry of entries) {
+    if (!Array.isArray(entry) || entry.length !== 2 || typeof entry[0] !== "string" || typeof entry[1] !== "string" ||
+        entry[0] === "images") throw new Error("Requête invalide.");
+    data.append(entry[0], entry[1]);
+  }
+  return data;
 }
 
-async function getFiles(data: FormData): Promise<{ files: File[]; error?: string }> {
-  const entries = data.getAll("images");
-  if (entries.some((entry) => typeof entry === "string" && entry.length > 0)) return { files: [], error: "Le champ image contient une valeur invalide." };
-  const files = entries.filter((entry): entry is File => typeof entry !== "string" && entry.size > 0);
-  if (files.length > MAX_IMAGES) return { files: [], error: "Un projet peut contenir au maximum 8 images." };
-  let total = 0;
-  for (const file of files) {
-    if (file.size > MAX_IMAGE_SIZE) return { files: [], error: file.name + " dépasse la limite de 5 Mo." };
-    if (!ALLOWED_TYPES.includes(file.type)) return { files: [], error: "Format non autorisé : " + file.name + ". Utilise JPG, PNG ou WebP." };
-    total += file.size;
-    const type = detectImageType(new Uint8Array(await file.slice(0, 12).arrayBuffer()));
-    if (type !== file.type) return { files: [], error: "Le contenu de " + file.name + " ne correspond pas à son format déclaré." };
+function readTickets(data: FormData): UploadTicket[] {
+  const entries: unknown = JSON.parse(text(data, "uploadTickets") || "[]");
+  if (!Array.isArray(entries) || entries.length > MAX_IMAGES || entries.some(entry => !entry || typeof entry !== "object")) throw new Error("Références d'images invalides.");
+  return entries as UploadTicket[];
+}
+
+export async function prepareProjectUploads(slug: string, count: number) {
+  try {
+    const session = await auth();
+    if (!session?.user?.email) return { success: false as const, error: "Session expirée. Reconnecte-toi." };
+    return { success: true as const, uploads: issueUploads(session.user.email, slug, count) };
+  } catch {
+    return { success: false as const, error: "Impossible d'autoriser le téléversement Cloudinary. Vérifie la configuration et le slug." };
   }
-  if (total > MAX_TOTAL_SIZE) return { files: [], error: "La taille totale des images dépasse 20 Mo." };
-  return { files };
 }
 
 function prismaCode(error: unknown): string | undefined {
@@ -81,30 +86,6 @@ async function validTechnologies(ids: number[]): Promise<boolean> {
   return ids.length === 0 || (await prisma.technology.count({ where: { id: { in: ids } } })) === ids.length;
 }
 
-async function uploadImages(files: File[], slug: string, startOrder: number) {
-  const uploaded: { url: string; publicId: string; order: number }[] = [];
-  try {
-    for (let index = 0; index < files.length; index++) {
-      const result = await uploadBuffer(Buffer.from(await files[index].arrayBuffer()), {
-        folder: "portfolio/projects/" + slug,
-        resource_type: "image",
-        allowed_formats: ["jpg", "jpeg", "png", "webp"],
-      });
-      uploaded.push({ url: result.secure_url, publicId: result.public_id, order: startOrder + index });
-    }
-    return uploaded;
-  } catch (error) {
-    await Promise.all(uploaded.map((image) => cloudinary.uploader.destroy(image.publicId, { resource_type: "image" }).catch(() => undefined)));
-    throw error;
-  }
-}
-
-async function cleanupUploaded(images: { publicId: string }[]) {
-  await Promise.all(images.map((image) => cloudinary.uploader.destroy(image.publicId, { resource_type: "image" }).catch((error) => {
-    console.error("[admin.projects.cloudinary_cleanup]", { name: error instanceof Error ? error.name : "UnknownError" });
-  })));
-}
-
 function publicIdFromUrl(url: string): string | null {
   const match = url.match(/\/upload\/(?:v\d+\/)?(.+)\.[a-zA-Z0-9]+$/);
   return match?.[1] ?? null;
@@ -122,23 +103,25 @@ function revalidateProjects(id?: number) {
   if (id) revalidatePath("/admin/projects/" + id + "/edit");
 }
 
-export async function createProject(data: FormData): Promise<ProjectActionResult> {
+export async function createProject(payload: string): Promise<ProjectActionResult> {
   try {
     if (!(await isAdmin())) return { success: false, code: "UNAUTHENTICATED", formError: "Ta session a expiré. Connecte-toi à nouveau." };
+    const data = decodePayload(payload);
     const parsed = parseFields(data);
     if (!parsed.success) return { success: false, fieldErrors: getProjectFieldErrors(parsed.error), formError: "Corrige les champs signalés." };
     const fields = parsed.data;
-    const { files, error: imageError } = await getFiles(data);
-    if (imageError) return { success: false, fieldErrors: { images: imageError } };
+    const tickets = readTickets(data);
     if (!(await validTechnologies(fields.technologyIds))) return { success: false, fieldErrors: { technologyIds: "Une technologie sélectionnée n'existe plus. Actualise la page." } };
     if (await prisma.project.findUnique({ where: { slug: fields.slug }, select: { id: true } })) return { success: false, code: "DUPLICATE_SLUG", fieldErrors: { slug: "Ce slug est déjà utilisé. Choisis-en un autre." } };
 
-    let uploaded: Awaited<ReturnType<typeof uploadImages>> = [];
+    let uploaded: Awaited<ReturnType<typeof resolveUploads>> = [];
     try {
-      uploaded = await uploadImages(files, fields.slug, 0);
+      const session = await auth();
+      if (!session?.user?.email) return { success: false, code: "UNAUTHENTICATED" };
+      uploaded = await resolveUploads(tickets, session.user.email, fields.slug, 0);
     } catch (error) {
       console.error("[admin.projects.create_upload]", { name: error instanceof Error ? error.name : "UnknownError" });
-      return { success: false, code: "UPLOAD_ERROR", formError: "Le téléversement d'une image a échoué. Vérifie les formats et les tailles." };
+      return { success: false, code: "UPLOAD_ERROR", formError: "Cloudinary : impossible de vérifier une image téléversée. Vérifie les formats, les tailles et réessaie." };
     }
 
     try {
@@ -153,7 +136,7 @@ export async function createProject(data: FormData): Promise<ProjectActionResult
         },
       });
     } catch (error) {
-      await cleanupUploaded(uploaded);
+      // Conserver les fichiers vérifiés pour permettre une nouvelle tentative.
       return failure(error);
     }
     revalidateProjects();
@@ -178,35 +161,37 @@ function parseImageOrder(data: FormData): number[] | null {
   }
 }
 
-export async function updateProject(id: number, data: FormData): Promise<ProjectActionResult> {
-  let uploaded: Awaited<ReturnType<typeof uploadImages>> = [];
+export async function updateProject(id: number, payload: string): Promise<ProjectActionResult> {
+  let uploaded: Awaited<ReturnType<typeof resolveUploads>> = [];
   try {
     if (!(await isAdmin())) return { success: false, code: "UNAUTHENTICATED", formError: "Ta session a expiré. Connecte-toi à nouveau." };
     if (!Number.isSafeInteger(id) || id <= 0) return { success: false, code: "NOT_FOUND", formError: "Identifiant de projet invalide." };
+    const data = decodePayload(payload);
     const parsed = parseFields(data);
     if (!parsed.success) return { success: false, fieldErrors: getProjectFieldErrors(parsed.error), formError: "Corrige les champs signalés." };
     const fields = parsed.data;
     const deleteIds = parseIdList(data, "deleteImageIds");
     const orderIds = parseImageOrder(data);
     if (!deleteIds || !orderIds) return { success: false, fieldErrors: { images: "La liste des images est invalide. Actualise la page." } };
-    const { files, error: imageError } = await getFiles(data);
-    if (imageError) return { success: false, fieldErrors: { images: imageError } };
+    const tickets = readTickets(data);
     const project = await prisma.project.findUnique({ where: { id }, include: { images: true } });
     if (!project) return { success: false, code: "NOT_FOUND", formError: "Le projet demandé n'existe plus." };
     const currentIds = new Set(project.images.map((image) => image.id));
     const deleted = new Set(deleteIds);
     const retainedIds = project.images.filter((image) => !deleted.has(image.id)).map((image) => image.id);
     if (!deleteIds.every((imageId) => currentIds.has(imageId)) || orderIds.length !== retainedIds.length || orderIds.some((imageId) => !currentIds.has(imageId) || deleted.has(imageId)) || retainedIds.some((imageId) => !orderIds.includes(imageId))) return { success: false, fieldErrors: { images: "La liste des images a changé. Actualise la page et réessaie." } };
-    if (orderIds.length + files.length > MAX_IMAGES) return { success: false, fieldErrors: { images: "Un projet peut contenir au maximum 8 images." } };
+    if (orderIds.length + tickets.length > MAX_IMAGES) return { success: false, fieldErrors: { images: "Un projet peut contenir au maximum 8 images." } };
     if (!(await validTechnologies(fields.technologyIds))) return { success: false, fieldErrors: { technologyIds: "Une technologie sélectionnée n'existe plus." } };
     const duplicate = await prisma.project.findUnique({ where: { slug: fields.slug }, select: { id: true } });
     if (duplicate && duplicate.id !== id) return { success: false, code: "DUPLICATE_SLUG", fieldErrors: { slug: "Ce slug est déjà utilisé. Choisis-en un autre." } };
 
     try {
-      uploaded = await uploadImages(files, fields.slug, orderIds.length);
+      const session = await auth();
+      if (!session?.user?.email) return { success: false, code: "UNAUTHENTICATED" };
+      uploaded = await resolveUploads(tickets, session.user.email, fields.slug, orderIds.length);
     } catch (error) {
       console.error("[admin.projects.update_upload]", { name: error instanceof Error ? error.name : "UnknownError" });
-      return { success: false, code: "UPLOAD_ERROR", formError: "Le téléversement d'une image a échoué. Vérifie les formats et les tailles." };
+      return { success: false, code: "UPLOAD_ERROR", formError: "Cloudinary : impossible de vérifier une image téléversée. Vérifie les formats, les tailles et réessaie." };
     }
 
     await prisma.$transaction(async (tx) => {
@@ -230,7 +215,6 @@ export async function updateProject(id: number, data: FormData): Promise<Project
     revalidateProjects(id);
     return { success: true };
   } catch (error) {
-    await cleanupUploaded(uploaded);
     return failure(error);
   }
 }
@@ -242,11 +226,6 @@ export async function deleteProject(id: number, _slug: string): Promise<void> {
     if (!project) return;
     await prisma.project.delete({ where: { id } });
     await Promise.all(project.images.map((image) => deleteCloudinaryUrl(image.url)));
-    try {
-      await cloudinary.api.delete_resources_by_prefix("portfolio/projects/" + project.slug, { resource_type: "image" });
-    } catch (error) {
-      console.error("[admin.projects.delete_cloudinary]", { name: error instanceof Error ? error.name : "UnknownError" });
-    }
     revalidateProjects();
   } catch (error) {
     failure(error);

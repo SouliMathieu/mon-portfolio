@@ -5,6 +5,8 @@ import { useTransition } from "react";
 import TechnologySelect from "./TechnologySelect";
 import ImageDropzone from "./ImageDropzone";
 import { slugify } from "@/lib/slugify";
+import { useDirectProjectUploads } from "./useDirectProjectUploads";
+import { projectFieldsSchema, getProjectFieldErrors } from "@/lib/validations/project";
 import type { ProjectActionResult } from "@/lib/validations/project";
 
 type Technology = { id: number; name: string; skillBlockTitle: string };
@@ -18,7 +20,7 @@ type ProjectFormInitialData = {
 type ProjectFormProps = {
   mode: "create" | "edit"; technologies: Technology[];
   initialData?: ProjectFormInitialData;
-  onSubmitAction: (formData: FormData) => Promise<ProjectActionResult>;
+  onSubmitAction: (payload: string) => Promise<ProjectActionResult>;
 };
 
 const CATEGORY_OPTIONS = [
@@ -29,6 +31,8 @@ const CATEGORY_OPTIONS = [
 
 export default function ProjectForm({ mode, technologies, initialData, onSubmitAction }: ProjectFormProps) {
   const [isPending, startTransition] = useTransition();
+  const uploadDirectly = useDirectProjectUploads();
+  const [progress, setProgress] = useState("");
   const [titleFr, setTitleFr] = useState(initialData?.titleFr ?? "");
   const [titleEn, setTitleEn] = useState(initialData?.titleEn ?? "");
   const [slug, setSlug] = useState(initialData?.slug ?? "");
@@ -70,11 +74,24 @@ export default function ProjectForm({ mode, technologies, initialData, onSubmitA
     data.set("imageOrderIds", JSON.stringify(existingImages.map((image) => image.id)));
     technologyIds.forEach((id) => data.append("technologyIds", String(id)));
     deletedImageIds.forEach((id) => data.append("deleteImageIds", String(id)));
-    newFiles.forEach((file) => data.append("images", file));
+    const validated = projectFieldsSchema.safeParse({ slug: slug.trim(), titleFr, titleEn, categoryFr, categoryEn, descriptionFr, descriptionEn, demoUrl, codeUrl, featured, technologyIds });
+    if (!validated.success) { setFieldErrors(getProjectFieldErrors(validated.error)); setError("Corrige les champs signalés."); return; }
+    setProgress("");
 
     startTransition(async () => {
       try {
-        const result = await onSubmitAction(data);
+        let tickets;
+        try {
+          if (newFiles.length) setProgress("Téléversement direct vers Cloudinary…");
+          tickets = await uploadDirectly(newFiles, slug.trim(), existingImages.length, (done) => setProgress("Images : " + done + "/" + newFiles.length));
+        } catch (uploadError) {
+          setFieldErrors({ images: uploadError instanceof Error ? uploadError.message : "Échec du téléversement." });
+          setProgress("");
+          return;
+        }
+        data.set("uploadTickets", JSON.stringify(tickets));
+        setProgress("Enregistrement du projet…");
+        const result = await onSubmitAction(JSON.stringify(Array.from(data.entries())));
         if (result.success) {
           window.location.assign("/admin/projects");
           return;
@@ -83,8 +100,8 @@ export default function ProjectForm({ mode, technologies, initialData, onSubmitA
         setFieldErrors(result.fieldErrors ?? {});
         if (result.code === "UNAUTHENTICATED") window.location.assign("/admin/login");
       } catch {
-        setError("Une erreur inattendue est survenue. Actualise la page et réessaie.");
-      }
+        setError("La requête d’enregistrement a été refusée ou interrompue. Vérifie la connexion et réessaie.");
+      } finally { setProgress(""); }
     });
   };
 
@@ -151,6 +168,7 @@ export default function ProjectForm({ mode, technologies, initialData, onSubmitA
         <ImageDropzone existingImages={existingImages} onRemoveExisting={(id) => { setExistingImages((previous) => previous.filter((image) => image.id !== id)); setDeletedImageIds((previous) => [...previous, id]); }} onSetCover={(id) => setExistingImages((previous) => { const target = previous.find((image) => image.id === id); return target ? [target, ...previous.filter((image) => image.id !== id)] : previous; })} newFiles={newFiles} onAddFiles={(files) => setNewFiles((previous) => [...previous, ...files])} onRemoveNewFile={(index) => setNewFiles((previous) => previous.filter((_, current) => current !== index))} />
         {fieldError("images")}
       </div>
+      {progress && <p role="status" className="text-sm text-[#4DFFA0]">{progress}</p>}
       {error && <p className="text-sm text-red-400" role="alert" aria-live="assertive">{error}</p>}
       <div className="flex items-center gap-3 pt-2">
         <button type="submit" disabled={isPending} className="px-6 py-2.5 rounded-full bg-[#4DFFA0] text-[#1B2838] text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50">
