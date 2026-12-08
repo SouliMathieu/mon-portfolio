@@ -15,13 +15,11 @@ export default function AnimatedCounter({
   duration = 1.5,
 }: AnimatedCounterProps) {
   const shouldReduceMotion = useReducedMotion();
-  const [display, setDisplay] = useState(shouldReduceMotion ? value : 0);
+  const [display, setDisplay] = useState(0);
+  const displayedValue = shouldReduceMotion ? value : display;
 
   useEffect(() => {
-    if (shouldReduceMotion) {
-      setDisplay(value);
-      return;
-    }
+    if (shouldReduceMotion) return;
 
     const controls = animate(0, value, {
       duration,
@@ -33,7 +31,7 @@ export default function AnimatedCounter({
 
   return (
     <span>
-      {display}
+      {displayedValue}
       {suffix}
     </span>
   );
