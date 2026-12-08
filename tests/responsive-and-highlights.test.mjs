@@ -45,8 +45,8 @@ test("les formulaires et la navigation du backoffice s'adaptent aux écrans étr
   const layout = await read("../src/app/admin/(protected)/layout.tsx");
   const projectList = await read("../src/app/admin/(protected)/projects/page.tsx");
 
-  assert.match(projectForm, /grid-cols-1 gap-4 sm:grid-cols-2/);
-  assert.match(aboutForm, /grid-cols-1 gap-4 sm:grid-cols-2/);
+  assert.match(projectForm, /grid-cols-1 gap-4 lg:grid-cols-2/);
+  assert.match(aboutForm, /grid-cols-1 gap-4 lg:grid-cols-2/);
   assert.match(sidebar, /md:hidden/);
   assert.match(sidebar, /aria-controls="admin-mobile-navigation"/);
   assert.match(layout, /flex-col bg-\[#1B2838\] md:flex-row/);
