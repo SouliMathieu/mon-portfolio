@@ -3,6 +3,8 @@
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { useTranslations } from "next-intl";
 import Button from "@/components/ui/Button";
+import Link from "next/link";
+import CvPreviewButton from "@/components/sections/CvPreviewButton";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import AvailabilityBanner from "@/components/sections/AvailabilityBanner";
 
@@ -106,14 +108,22 @@ export default function Hero({
         </motion.p>
 
         <motion.div variants={item} className="mb-8">
-          <AvailabilityBanner locale={locale} />
+          <AvailabilityBanner />
         </motion.div>
 
-        <motion.div variants={item} className="flex flex-wrap gap-4 mb-14">
-          <Button variant="primary" href={`/${locale}/projects`}>
-            {t("cta_projects")}
+        <motion.div variants={item} className="mb-6 flex flex-wrap items-center gap-3">
+          <CvPreviewButton locale={locale} />
+          <Button variant="secondary" href={`/${locale}/about#contact`}>
+            {t("cta_contact")}
           </Button>
+          <Link
+            href={`/${locale}/projects`}
+            className="px-2 py-2 text-sm font-medium text-[#F4F6F8]/65 transition-colors hover:text-[#4DFFA0]"
+          >
+            {t("cta_projects")} <span aria-hidden="true">→</span>
+          </Link>
         </motion.div>
+        <motion.div variants={item} className="mb-14" />
 
         <motion.div
           variants={item}
