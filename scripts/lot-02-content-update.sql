@@ -52,7 +52,6 @@ COMMIT;
 -- Vérifications en lecture seule.
 SELECT `roleFr`, `roleEn`, `taglineFr`, `taglineEn` FROM `HeroContent`;
 SELECT `email`, `titleFr`, `titleEn` FROM `AboutContent`;
-SELECT `id`, `email` FROM `AboutContent` WHERE `email` = 'mathieusouli35@gmail.com';
 SELECT `slug`, `descriptionFr`, `descriptionEn` FROM `Project` WHERE `slug` = 'water-credit-ai';
 
 -- Diagnostic : contenus du site qui mentionnent encore ERWIN.
