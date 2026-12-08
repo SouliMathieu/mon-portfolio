@@ -20,7 +20,13 @@
   --radius-card: 20px;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
+  width: 100%;
+  overflow-x: clip;
   background-color: var(--color-navy);
   color: var(--color-offwhite);
   font-family: var(--font-body);
@@ -49,6 +55,10 @@ body {
 
 /* Respect de prefers-reduced-motion (exigence WCAG du cahier des charges) */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
@@ -108,5 +118,20 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .nebula-blob {
     animation: none !important;
+  }
+}
+
+/* Réduire le coût du fond animé sur les petits écrans. */
+@media (max-width: 767px) {
+  .nebula-blob {
+    filter: blur(56px);
+    opacity: 0.24;
+  }
+
+  .nebula-blob-1,
+  .nebula-blob-2,
+  .nebula-blob-3 {
+    width: 320px;
+    height: 320px;
   }
 }

@@ -56,7 +56,7 @@ export default function TechnologyRow({ technology }: TechnologyRowProps) {
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="flex-1 min-w-[120px] rounded-md bg-white/5 border border-white/10 px-2 py-1 text-sm text-[#F4F6F8] outline-none focus:border-[#4DFFA0]"
+          className="min-w-0 w-full flex-1 rounded-md sm:w-auto sm:min-w-[120px] bg-white/5 border border-white/10 px-2 py-1 text-sm text-[#F4F6F8] outline-none focus:border-[#4DFFA0]"
         />
         <select
           value={level}

@@ -36,7 +36,7 @@ export default async function ProjectDetailPage({
   }));
 
   return (
-    <main className="relative mx-auto max-w-5xl px-6 py-20 md:py-28">
+    <main className="relative mx-auto w-full max-w-5xl px-4 py-14 sm:px-6 sm:py-20 md:py-28 lg:px-8">
       <Link
         href={`/${locale}/projects`}
         className="mb-10 inline-flex items-center gap-2 text-sm text-[#F4F6F8]/60 transition-colors hover:text-[#4DFFA0]"
@@ -48,7 +48,7 @@ export default async function ProjectDetailPage({
       <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#4DFFA0]">
         {category}
       </span>
-      <h1 className="mt-4 font-[var(--font-space-grotesk)] text-3xl text-[#F4F6F8] md:text-5xl">
+      <h1 className="mt-4 break-words font-[var(--font-space-grotesk)] text-3xl text-[#F4F6F8] sm:text-4xl md:text-5xl">
         {title}
       </h1>
 
@@ -81,7 +81,7 @@ export default async function ProjectDetailPage({
         <ProjectGallery images={images} locale={locale} />
       </div>
 
-      <div className="mt-12 grid gap-10 md:grid-cols-[2fr_1fr]">
+      <div className="mt-8 grid min-w-0 gap-8 md:mt-12 md:grid-cols-[2fr_1fr] md:gap-10">
         <div>
           <h2 className="font-[var(--font-space-grotesk)] text-xl text-[#F4F6F8]">
             {t('aboutTitle')}

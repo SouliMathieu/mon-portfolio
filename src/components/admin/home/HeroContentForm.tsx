@@ -60,12 +60,12 @@ export default function HeroContentForm({ heroContent }: Props) {
   };
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 md:p-8 space-y-6 max-w-3xl">
+    <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-4 sm:p-6 md:p-8 space-y-6 w-full max-w-3xl min-w-0">
       <div>
         <p className="text-sm text-[#F4F6F8]/80 font-medium mb-3">
           Rôle / poste (sous le nom — ex. &quot;Élève-ingénieur en Géoinformation&quot;)
         </p>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div>
             <label className={labelClass}>FR</label>
             <input
@@ -89,7 +89,7 @@ export default function HeroContentForm({ heroContent }: Props) {
         <p className="text-sm text-[#F4F6F8]/80 font-medium mb-3">
           Accroche (petite phrase au-dessus du nom)
         </p>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div>
             <label className={labelClass}>FR</label>
             <input
@@ -113,7 +113,7 @@ export default function HeroContentForm({ heroContent }: Props) {
         <p className="text-sm text-[#F4F6F8]/80 font-medium mb-3">
           Description (paragraphe sous le rôle)
         </p>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <div>
             <label className={labelClass}>FR</label>
             <textarea

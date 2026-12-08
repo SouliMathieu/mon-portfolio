@@ -125,7 +125,7 @@ export default function Certifications({
   if (!certifications || certifications.length === 0) return null;
 
   return (
-    <section className="max-w-5xl mx-auto mt-16" aria-labelledby="certifications-heading">
+    <section className="mx-auto mt-12 w-full max-w-5xl min-w-0 sm:mt-16" aria-labelledby="certifications-heading">
       <h2 id="certifications-heading" className="font-display text-2xl font-semibold text-offwhite mb-6">
         {heading}
       </h2>
@@ -150,7 +150,7 @@ export default function Certifications({
                     exit={shouldReduceMotion ? undefined : { opacity: 0, y: 8 }}
                     transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
                   >
-                    <Card className="flex h-full items-start gap-3">
+                    <Card className="flex h-full min-w-0 items-start gap-3 !p-4 sm:!p-6">
                       {cert.fileUrl ? (
                         <a
                           href={cert.fileUrl}

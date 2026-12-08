@@ -24,13 +24,13 @@ export default function Services({
   }
 
   return (
-    <div className="max-w-5xl mx-auto mt-16">
+    <div className="mx-auto mt-12 w-full max-w-5xl min-w-0 sm:mt-16">
       <h2 className="font-display text-2xl font-semibold text-offwhite mb-2">
         {heading}
       </h2>
       <p className="text-offwhite/60 mb-6">{subheading}</p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+      <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {services.map((service, i) => (
           <Card key={i} className="flex flex-col gap-2">
             <Sparkles className="w-5 h-5 text-ndvi" />

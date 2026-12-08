@@ -52,7 +52,7 @@ export default function ContactForm() {
     "w-full bg-navy-light border border-offwhite/10 rounded-xl px-4 py-3 text-sm text-offwhite placeholder-offwhite/30 focus:outline-none focus:border-ndvi transition-colors";
 
   return (
-    <Card className="max-w-md mt-6">
+    <Card className="w-full max-w-md min-w-0">
       <h3 className="font-display text-lg font-semibold text-offwhite mb-6">
         {t("title")}
       </h3>

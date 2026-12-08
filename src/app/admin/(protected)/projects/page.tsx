@@ -14,7 +14,7 @@ export default async function AdminProjectsPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-4 sm:mb-8 sm:items-center">
         <div>
           <h1 className="font-[var(--font-space-grotesk)] text-2xl text-[#F4F6F8] mb-1">
             Projets
@@ -25,15 +25,16 @@ export default async function AdminProjectsPage() {
         </div>
         <Link
           href="/admin/projects/new"
-          className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#4DFFA0] text-[#1B2838] text-sm font-semibold hover:opacity-90 transition-opacity"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#4DFFA0] px-4 py-2.5 text-sm font-semibold text-[#1B2838] transition-opacity hover:opacity-90 sm:w-auto"
         >
           <Plus size={16} />
           Nouveau projet
         </Link>
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl overflow-hidden">
-        <table className="w-full text-left">
+      <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl">
+        <div className="overflow-x-auto" role="region" aria-label="Liste des projets" tabIndex={0}>
+        <table className="w-full min-w-[720px] text-left">
           <thead>
             <tr className="border-b border-white/10 text-xs uppercase tracking-wide text-[#F4F6F8]/50 font-[var(--font-ibm-plex-mono)]">
               <th className="px-6 py-4 font-medium">Projet</th>
@@ -49,6 +50,7 @@ export default async function AdminProjectsPage() {
             ))}
           </tbody>
         </table>
+        </div>
 
         {projects.length === 0 && (
           <p className="px-6 py-12 text-center text-sm text-[#F4F6F8]/50">

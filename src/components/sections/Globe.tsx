@@ -41,40 +41,52 @@ export default function Globe() {
   const [dimensions, setDimensions] = useState({ width: 500, height: 500 });
 
   useEffect(() => {
+    let resizeFrame = 0;
+
     const updateSize = () => {
-      const isMobile = window.innerWidth < 1024;
-      const size = isMobile
-        ? Math.min(window.innerWidth * 0.7, 350)
-        : Math.min(window.innerWidth * 0.5, 600);
-      setDimensions({ width: size, height: size });
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => {
+        const viewportWidth = document.documentElement.clientWidth;
+        const isMobile = viewportWidth < 1024;
+        const size = isMobile
+          ? Math.min(viewportWidth * 0.7, 350)
+          : Math.min(viewportWidth * 0.5, 600);
+
+        setDimensions((current) =>
+          current.width === size && current.height === size
+            ? current
+            : { width: size, height: size }
+        );
+      });
     };
+
     updateSize();
-    window.addEventListener("resize", updateSize);
-    return () => window.removeEventListener("resize", updateSize);
+    window.addEventListener("resize", updateSize, { passive: true });
+    return () => {
+      cancelAnimationFrame(resizeFrame);
+      window.removeEventListener("resize", updateSize);
+    };
   }, []);
 
   useEffect(() => {
     if (!globeReady || !globeRef.current) {
-      console.log("Globe pas encore prêt, en attente...");
       return;
     }
 
     const globe = globeRef.current;
     const isMobile = window.innerWidth < 1024;
 
-    console.log("Globe prêt, initialisation du satellite...");
-
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    globe.controls().autoRotate = !prefersReducedMotion;
+    globe.controls().autoRotate = !prefersReducedMotion && !isMobile;
     globe.controls().autoRotateSpeed = 0.5;
     globe.pointOfView({ lat: 30, lng: 10, altitude: 2.2 });
 
     if (isMobile) return;
 
-    let frameId: number;
+    let frameId = 0;
     let satelliteObject: THREE.Object3D | null = null;
 
     const dracoLoader = new DRACOLoader();
@@ -138,9 +150,8 @@ export default function Globe() {
     };
   }, [globeReady]);
 
-  const handlePointClick = (point: object) => {
-    const p = point as ProjectPoint;
-    console.log("Projet cliqué :", p.slug);
+  const handlePointClick = (_point: object) => {
+    // Le point conserve son interaction sans imposer de navigation inattendue.
   };
 
   return (

@@ -160,7 +160,7 @@ export default function SkillBlockCard({ block }: SkillBlockCardProps) {
 
             {editingBlock ? (
               <div className="space-y-3">
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                   <input
                     value={titleFr}
                     onChange={(e) => setTitleFr(e.target.value)}
@@ -174,7 +174,7 @@ export default function SkillBlockCard({ block }: SkillBlockCardProps) {
                     className={inputClass}
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                   <textarea
                     value={descriptionFr}
                     onChange={(e) => setDescriptionFr(e.target.value)}
@@ -238,7 +238,7 @@ export default function SkillBlockCard({ block }: SkillBlockCardProps) {
                 value={newTechName}
                 onChange={(e) => setNewTechName(e.target.value)}
                 placeholder="Nouvelle technologie"
-                className={`${inputClass} flex-1 min-w-[160px]`}
+                className={`${inputClass} min-w-0 w-full flex-1 sm:min-w-[160px] sm:w-auto`}
               />
               <select
                 value={newTechLevel}

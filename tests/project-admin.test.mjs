@@ -64,3 +64,18 @@ test("les fichiers sont envoyés directement à Cloudinary et non dans la sauveg
   assert.match(form, /onSubmitAction\(JSON\.stringify/);
   assert.doesNotMatch(form, /data\.append\("images"/);
 });
+
+test("le slug du projet est obligatoire, unique et prérempli depuis le titre français", async () => {
+  const validation = await read("../src/lib/validations/project.ts");
+  const form = await read("../src/components/admin/projects/ProjectForm.tsx");
+  const schema = await read("../prisma/schema.prisma");
+
+  assert.ok(schema.includes("slug          String          @unique"));
+  assert.ok(validation.includes('slug: z.string().trim().min(1, "Le slug est obligatoire."'));
+  assert.ok(validation.includes('.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/'));
+  assert.ok(form.includes('setSlug(slugify(event.target.value))'));
+  assert.ok(form.includes('if (!slugTouched) setSlug(slugify(event.target.value))'));
+  assert.ok(form.includes('aria-describedby="slug-help"'));
+  assert.ok(form.includes("— obligatoire"));
+  assert.ok(form.includes("l’ancien lien ne redirige pas automatiquement"));
+});

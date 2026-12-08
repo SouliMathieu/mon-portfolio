@@ -90,8 +90,8 @@ export default function CertificationForm({
   const hasFile = !!newFile || !!existingFileUrl;
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 max-w-xl">
-      <div className="grid grid-cols-2 gap-4">
+    <form onSubmit={handleSubmit} className="w-full max-w-xl min-w-0 space-y-6">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div>
           <label className={labelClass}>Titre (FR)</label>
           <input
@@ -126,7 +126,7 @@ export default function CertificationForm({
         <p className="mt-1 text-xs text-[#F4F6F8]/40">Utilise le même libellé pour tous les cours d’un même programme : « Coursera · University of Toronto / Esri — GIS, Mapping, and Spatial Analysis », « Google Cloud · Preparing for Google Cloud Certification: Cloud Data Engineer » ou « IBM ». Ne renseigne pas Esri seul comme organisme de délivrance.</p>
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div>
           <label className={labelClass}>Date d&apos;obtention</label>
           <input

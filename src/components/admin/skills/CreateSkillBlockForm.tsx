@@ -91,7 +91,7 @@ export default function CreateSkillBlockForm() {
           Nouveau bloc de compétences
         </p>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <input
             value={titleFr}
             onChange={(e) => handleTitleFrChange(e.target.value)}
@@ -116,7 +116,7 @@ export default function CreateSkillBlockForm() {
           className={`${inputClass} font-[var(--font-ibm-plex-mono)] text-xs`}
         />
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           <textarea
             value={descriptionFr}
             onChange={(e) => setDescriptionFr(e.target.value)}

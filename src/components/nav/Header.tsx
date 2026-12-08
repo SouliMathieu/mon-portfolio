@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -17,6 +17,15 @@ export default function Header({ locale }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
 
   const links = [
     { href: `/${locale}`, label: t('home') },
@@ -72,7 +81,7 @@ export default function Header({ locale }: Props) {
         <button
           onClick={() => setOpen((v) => !v)}
           className="text-[#F4F6F8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4DFFA0]/50 md:hidden"
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label={open ? (locale === 'fr' ? 'Fermer le menu' : 'Close menu') : (locale === 'fr' ? 'Ouvrir le menu' : 'Open menu')}
           aria-expanded={open}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
@@ -89,7 +98,8 @@ export default function Header({ locale }: Props) {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: 'easeInOut' }}
-            className="overflow-hidden border-t border-white/5 bg-[#1B2838]/95 md:hidden"
+            id="mobile-navigation"
+            className="max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-white/5 bg-[#1B2838]/95 md:hidden"
           >
             <div className="flex flex-col gap-1 px-6 py-4">
               {links.map((link) => (
@@ -106,7 +116,7 @@ export default function Header({ locale }: Props) {
                   {link.label}
                 </Link>
               ))}
-              <div className="mt-2 border-t border-white/5 pt-3">
+              <div className="mt-2 border-t border-white/5 pt-3" onClick={() => setOpen(false)}>
                 <LocaleSwitcher locale={locale} />
               </div>
             </div>

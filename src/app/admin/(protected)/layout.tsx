@@ -11,9 +11,9 @@ export default function ProtectedAdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen bg-[#1B2838]">
+    <div className="flex min-h-screen flex-col bg-[#1B2838] md:flex-row">
       <Sidebar />
-      <main className="flex-1 p-8">{children}</main>
+      <main className="min-w-0 w-full flex-1 p-4 sm:p-6 md:p-8">{children}</main>
     </div>
   );
 }

@@ -78,31 +78,31 @@ export default function Hero({
   };
 
   return (
-    <section className="min-h-screen flex items-center px-8 md:px-16 lg:px-24">
+    <section className="flex min-h-[calc(100vh-5rem)] w-full min-w-0 flex-1 items-center px-4 py-10 sm:px-6 sm:py-12 md:px-10 lg:w-auto lg:px-12 xl:px-20 2xl:px-24">
       <motion.div
-        className="max-w-xl"
+        className="w-full max-w-xl min-w-0"
         variants={container}
         initial="hidden"
         animate="show"
       >
-        <motion.p variants={item} className="font-mono text-sm text-ndvi mb-4">
+        <motion.p variants={item} className="mb-4 break-words font-mono text-xs text-ndvi sm:text-sm">
           {resolvedTagline}
         </motion.p>
 
         <motion.h1
           variants={item}
-          className="font-display text-5xl md:text-6xl font-bold text-offwhite leading-tight mb-4"
+          className="mb-4 break-words font-display text-4xl font-bold leading-tight text-offwhite sm:text-5xl md:text-6xl"
         >
           {t("name")}
         </motion.h1>
 
-        <motion.p variants={item} className="text-lg text-offwhite/70 mb-6">
+        <motion.p variants={item} className="mb-6 text-base text-offwhite/70 sm:text-lg">
           {resolvedRole}
         </motion.p>
 
         <motion.p
           variants={item}
-          className="text-offwhite/80 mb-10 leading-relaxed"
+          className="mb-8 text-sm leading-relaxed text-offwhite/80 sm:mb-10 sm:text-base"
         >
           {resolvedDescription}
         </motion.p>
@@ -111,7 +111,7 @@ export default function Hero({
           <AvailabilityBanner />
         </motion.div>
 
-        <motion.div variants={item} className="mb-14 flex flex-wrap items-center gap-3">
+        <motion.div variants={item} className="mb-10 flex flex-wrap items-center gap-2 sm:mb-14 sm:gap-3">
           <CvPreviewButton locale={locale} />
           <Button variant="secondary" href={`/${locale}/about#contact`}>
             {t("cta_contact")}
@@ -126,7 +126,7 @@ export default function Hero({
 
         <motion.div
           variants={item}
-          className="grid grid-cols-2 sm:grid-cols-4 gap-6"
+          className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4 sm:gap-6"
         >
           {statsDisplay.map((stat) => (
             <div key={stat.label}>

@@ -79,7 +79,7 @@ export default function ContactInfo({
   }
 
   return (
-    <Card className="max-w-md">
+    <Card className="w-full max-w-md min-w-0">
       <ul className="space-y-4">
         {items.map((item) => {
           const isExternal = item.href
@@ -88,7 +88,7 @@ export default function ContactInfo({
           const content = (
             <div className="flex items-center gap-3">
               <span className="text-ndvi">{item.icon}</span>
-              <span className="text-sm text-offwhite/80">{item.label}</span>
+              <span className="min-w-0 break-words text-sm text-offwhite/80">{item.label}</span>
             </div>
           );
           if (!item.href) {

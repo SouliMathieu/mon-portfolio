@@ -45,9 +45,9 @@ export default async function AboutPage({
   }));
 
   return (
-    <main className="relative min-h-screen px-8 md:px-16 lg:px-24 py-24">
+    <main className="relative min-h-screen px-4 py-12 sm:px-6 sm:py-16 lg:px-8 xl:px-12">
       <AboutBio title={title} bio={bio} photoUrl={about?.photoUrl ?? null} />
-      <HighlightsCarousel highlights={highlights} />
+      <HighlightsCarousel highlights={highlights} locale={locale} />
       <Certifications
         certifications={certificationItems}
         heading="Certifications"
@@ -63,7 +63,7 @@ export default async function AboutPage({
       />
       <div
         id="contact"
-        className="max-w-5xl mx-auto mt-16 flex flex-col lg:flex-row gap-8 scroll-mt-24"
+        className="mx-auto mt-12 flex w-full max-w-5xl min-w-0 flex-col gap-6 scroll-mt-24 sm:mt-16 sm:gap-8 lg:flex-row"
       >
         <ContactInfo
           email={about?.email ?? ""}
