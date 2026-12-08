@@ -66,3 +66,10 @@ test("les notifications du formulaire de contact utilisent la nouvelle adresse",
   const route = await read("../src/app/api/contact/route.ts");
   assert.match(route, /to: "soulimathieu65@gmail\.com"/);
 });
+
+test("les compétences au niveau 1 affichent visiblement la mention Notions", async () => {
+  const row = await read("../src/components/skills/TechnologyRow.tsx");
+  const signal = await read("../src/components/skills/SignalLevel.tsx");
+  assert.match(row, /locale === "fr" \? "Notions" : "Basic familiarity"/);
+  assert.match(signal, /locale === "fr" \? "Notions" : "Basic familiarity"/);
+});
