@@ -40,11 +40,11 @@ export default function ProjectCard({ project, locale }: Props) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 p-6">
-        <span className="font-mono text-xs uppercase tracking-wide text-[#4DFFA0]">
+      <div className="flex min-w-0 flex-1 flex-col gap-2 p-4 sm:p-6">
+        <span className="break-words font-mono text-xs uppercase tracking-wide text-[#4DFFA0]">
           {project.category}
         </span>
-        <h3 className="flex items-center gap-2 font-[var(--font-space-grotesk)] text-lg text-[#F4F6F8]">
+        <h3 className="flex min-w-0 items-center gap-2 break-words font-[var(--font-space-grotesk)] text-base text-[#F4F6F8] sm:text-lg">
           {project.title}
           <ArrowUpRight
             size={16}
