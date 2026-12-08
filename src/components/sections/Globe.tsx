@@ -5,19 +5,9 @@ import dynamic from "next/dynamic";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
+import type { GlobeMethods } from "react-globe.gl";
 
 const ReactGlobe = dynamic(() => import("react-globe.gl"), { ssr: false });
-
-interface GlobeControls {
-  autoRotate: boolean;
-  autoRotateSpeed: number;
-}
-
-interface GlobeApi {
-  controls(): GlobeControls;
-  pointOfView(view: { lat: number; lng: number; altitude: number }): void;
-  scene(): THREE.Scene;
-}
 
 interface ProjectPoint {
   lat: number;
@@ -44,7 +34,7 @@ const ORBIT_INCLINATION = 0.5;
 const TARGET_SIZE = 12;
 
 export default function Globe() {
-  const globeRef = useRef<GlobeApi | null>(null);
+  const globeRef = useRef<GlobeMethods | undefined>(undefined);
   const satelliteRef = useRef<THREE.Object3D | null>(null);
   const [globeReady, setGlobeReady] = useState(false);
 
