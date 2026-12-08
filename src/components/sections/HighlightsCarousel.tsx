@@ -108,10 +108,7 @@ export default function HighlightsCarousel({
       aria-live="off"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      onPointerDownCapture={() => {
-        pointerInteraction.current = true;
-        setIsFocusPaused(false);
-      }}
+      onPointerDownCapture={() => { pointerInteraction.current = true; }}
       onPointerUpCapture={() => { pointerInteraction.current = false; }}
       onPointerCancelCapture={() => { pointerInteraction.current = false; }}
       onFocusCapture={() => {
