@@ -62,7 +62,7 @@ function CvUploadField({
   return (
     <div>
       <span className="text-xs text-[#F4F6F8]/50 mb-1 block">{label}</span>
-      <div className="flex items-center gap-3">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 border border-white/10 flex-1 min-w-0">
           <FileText size={16} className="text-[#4DFFA0] shrink-0" />
           <span className="text-sm text-[#F4F6F8] truncate">
@@ -243,11 +243,11 @@ export default function AboutForm({ initialData }: AboutFormProps) {
   const previewSrc = newPhoto ? URL.createObjectURL(newPhoto) : photoUrl;
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8 max-w-3xl">
+    <form onSubmit={handleSubmit} className="w-full max-w-3xl min-w-0 space-y-8">
       {/* Photo */}
       <div>
         <label className={labelClass}>Photo de profil</label>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
           <div className="w-24 h-24 rounded-2xl overflow-hidden bg-white/5 border border-white/10 flex items-center justify-center relative shrink-0">
             {previewSrc ? (
               newPhoto ? (
@@ -318,7 +318,7 @@ export default function AboutForm({ initialData }: AboutFormProps) {
       </div>
 
       {/* Titre de la page */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label className={labelClass}>Titre de la page (FR)</label>
           <input
@@ -340,7 +340,7 @@ export default function AboutForm({ initialData }: AboutFormProps) {
       </div>
 
       {/* Bio */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label className={labelClass}>Biographie (FR)</label>
           <textarea
@@ -387,7 +387,7 @@ export default function AboutForm({ initialData }: AboutFormProps) {
                 </button>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <div>
                     <span className={miniLabelClass}>Titre (FR)</span>
@@ -475,7 +475,7 @@ export default function AboutForm({ initialData }: AboutFormProps) {
       </div>
 
       {/* Contact */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label className={labelClass}>Email</label>
           <input
@@ -508,7 +508,7 @@ export default function AboutForm({ initialData }: AboutFormProps) {
             className={inputClass}
           />
         </div>
-        <div className="col-span-2">
+        <div className="sm:col-span-2">
           <label className={labelClass}>Localisation</label>
           <input
             value={location}
