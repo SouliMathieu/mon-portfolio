@@ -37,10 +37,22 @@ export default auth((req) => {
   }
 
   // Les routes PDF /cv/fr et /cv/en ne sont pas localisées par next-intl.
-  // Sans cette exception, le middleware ajoute /fr ou /en au chemin et
-  // redirige vers une URL inexistante (/fr/cv/fr, /en/cv/en).
   if (pathname === "/cv" || pathname.startsWith("/cv/")) {
     return NextResponse.next();
+  }
+
+  // Négociation de contenu : une requête Accept: text/markdown sur une page
+  // publique reçoit son équivalent Markdown sans modifier la réponse HTML normale.
+  const accept = req.headers.get("accept") ?? "";
+  const wantsMarkdown = accept
+    .split(",")
+    .some((value) => value.trim().split(";")[0].toLowerCase() === "text/markdown");
+
+  if (wantsMarkdown && /^\/(fr|en)(?:\/|$)/.test(pathname)) {
+    const markdownUrl = req.nextUrl.clone();
+    markdownUrl.pathname = "/api/agent/markdown";
+    markdownUrl.searchParams.set("path", pathname);
+    return NextResponse.rewrite(markdownUrl);
   }
 
   // Reste du site : routing next-intl

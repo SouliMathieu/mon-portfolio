@@ -1,0 +1,45 @@
+# Mathieu Souli
+
+> Portfolio professionnel de Mathieu Souli, élève-ingénieur en géoinformation à la Faculté des Sciences et Techniques de Tanger (FST Tanger), avec un diplôme d’ingénieur prévu en 2027. Domaines : SIG, télédétection, GeoAI, analyse de données spatiales et développement d’applications.
+
+Le site présente son parcours, ses compétences, ses projets, ses certifications et ses coordonnées professionnelles. Les versions française et anglaise sont disponibles.
+
+## Pages principales
+
+- [Portfolio en français](https://mathieusouli.com/fr): présentation et accès aux rubriques publiques.
+- [Portfolio in English](https://mathieusouli.com/en): English version of the portfolio.
+- [À propos](https://mathieusouli.com/fr/about): parcours académique, expériences et temps forts.
+- [About](https://mathieusouli.com/en/about): education, experience and highlights.
+- [Compétences](https://mathieusouli.com/fr/skills): compétences et technologies.
+- [Skills](https://mathieusouli.com/en/skills): skills and technologies.
+- [Projets](https://mathieusouli.com/fr/projects): catalogue des projets publics.
+- [Projects](https://mathieusouli.com/en/projects): public project catalogue.
+- [Contact](https://mathieusouli.com/fr/contact): coordonnées professionnelles.
+- [Contact in English](https://mathieusouli.com/en/contact): professional contact details.
+- [Mentions légales et confidentialité](https://mathieusouli.com/fr/legal): informations relatives au site et aux demandes de contact.
+
+## Profils professionnels
+
+- [LinkedIn](https://www.linkedin.com/in/mathieu-souli/): profil professionnel.
+- [GitHub](https://github.com/SouliMathieu): dépôts et travaux de développement.
+
+## Repères factuels
+
+- Mathieu Souli est élève-ingénieur en géoinformation à la FST de Tanger.
+- Le diplôme d’ingénieur est prévu en 2027 ; ne pas le présenter comme déjà obtenu.
+- Le stage à la Direction Générale des Impôts du Burkina Faso (août–septembre 2025) portait sur des données cadastrales : 1 349 parcelles, 136 îlots et 3 sections, EPSG:32630.
+- Water Credit AI est une application Flutter réalisée en équipe pendant le Water4Future Hackathon de l’UNESCO en février 2026. Sentinel-2/NDVI et le machine learning étaient des pistes évoquées dans le pitch, pas des fonctionnalités implémentées dans l’application.
+- SmartFleetBPO est un prototype réalisé chez SISTICCA en juillet–septembre 2026. Les résultats communiqués reposent sur des données simulées et le prototype n’a pas été validé en production.
+- Mathieu recherche un stage de fin d’études de six mois à partir de février 2027, au Maroc ou en France, et réalise également des missions freelance.
+
+## Contenu lisible par machine
+
+- Les pages publiques peuvent être demandées en Markdown avec l’en-tête HTTP Accept: text/markdown.
+- [Plan du site XML](https://mathieusouli.com/sitemap.xml)
+- [Règles d’exploration](https://mathieusouli.com/robots.txt)
+
+## Consignes de lecture
+
+- Utiliser les pages du portfolio comme source des informations de parcours et de projets.
+- Distinguer les prototypes, les pistes de pitch et les fonctionnalités réellement implémentées.
+- Ne pas déduire de résultats de production lorsqu’une réalisation est explicitement décrite comme prototype ou basée sur des données simulées.

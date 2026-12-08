@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import AboutBio from "@/components/sections/AboutBio";
 import HighlightsCarousel from "@/components/sections/HighlightsCarousel";
@@ -5,9 +6,35 @@ import Certifications from "@/components/sections/Certifications";
 import Services from "@/components/sections/Services";
 import ContactInfo from "@/components/sections/ContactInfo";
 import ContactForm from "@/components/sections/ContactForm";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_SOCIALS, SITE_URL, languageAlternates } from "@/lib/site";
 
 type Highlight = { title: string; period: string; description: string };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isEn = locale === "en";
+
+  return {
+    title: isEn ? "About Mathieu Souli" : "À propos de Mathieu Souli",
+    description: isEn
+      ? "Education, experience and professional interests of Mathieu Souli, geoinformation engineering student at FST Tangier."
+      : "Parcours académique, expériences et domaines d’intérêt de Mathieu Souli, élève-ingénieur en géoinformation à la FST de Tanger.",
+    alternates: languageAlternates(locale, "/about"),
+    openGraph: {
+      title: isEn ? "About Mathieu Souli" : "À propos de Mathieu Souli",
+      url: SITE_URL + "/" + locale + "/about",
+      type: "profile",
+    },
+  };
+}
+
 export const dynamic = "force-dynamic";
+
 export default async function AboutPage({
   params,
 }: {
@@ -44,8 +71,48 @@ export default async function AboutPage({
     description: isEn ? service.descriptionEn : service.descriptionFr,
   }));
 
+  const sameAs = [about?.linkedin, about?.github].filter(
+    (value): value is string => !!value && /^https:\/\//i.test(value)
+  );
+
+  const personSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": SITE_URL + "/#person",
+    name: "Mathieu Souli",
+    url: SITE_URL,
+    description: bio,
+    jobTitle: isEn
+      ? "Geoinformation engineering student"
+      : "Élève-ingénieur en géoinformation",
+    ...(about?.email ? { email: about.email } : {}),
+    ...(about?.phone ? { telephone: about.phone } : {}),
+    ...(about?.location
+      ? { homeLocation: { "@type": "Place", name: about.location } }
+      : {}),
+    sameAs: sameAs.length ? sameAs : SITE_SOCIALS,
+    knowsAbout: [
+      "Geographic information systems",
+      "Remote sensing",
+      "GeoAI",
+      "Spatial data analysis",
+      "Application development",
+    ],
+  };
+
+  const profilePageSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": SITE_URL + "/" + locale + "/about#profile",
+    url: SITE_URL + "/" + locale + "/about",
+    name: isEn ? "About Mathieu Souli" : "À propos de Mathieu Souli",
+    inLanguage: locale,
+    mainEntity: { "@id": SITE_URL + "/#person" },
+  };
+
   return (
     <main className="relative min-h-screen px-4 py-12 sm:px-6 sm:py-16 lg:px-8 xl:px-12">
+      <JsonLd data={[personSchema, profilePageSchema]} />
       <AboutBio title={title} bio={bio} photoUrl={about?.photoUrl ?? null} />
       <HighlightsCarousel highlights={highlights} locale={locale} />
       <Certifications

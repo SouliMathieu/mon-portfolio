@@ -1,9 +1,38 @@
+import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import Hero from "@/components/sections/Hero";
 import NebulaBackground from "@/components/sections/NebulaBackground";
 import GlobeLoader from "@/components/sections/GlobeLoader";
 import ExpertiseCards from "@/components/sections/ExpertiseCards";
+import { SITE_URL, languageAlternates } from "@/lib/site";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const isEn = locale === "en";
+
+  return {
+    title: "Portfolio",
+    description: isEn
+      ? "Explore Mathieu Souli's work in geoinformation, GIS, remote sensing, GeoAI and application development."
+      : "Découvrez les travaux de Mathieu Souli en géoinformation, SIG, télédétection, GeoAI et développement d’applications.",
+    alternates: languageAlternates(locale),
+    openGraph: {
+      title: "Mathieu Souli — Portfolio",
+      description: isEn
+        ? "Geoinformation engineering student · GeoAI & spatial data."
+        : "Élève-ingénieur en géoinformation · GeoAI & données spatiales.",
+      url: SITE_URL + "/" + locale,
+      type: "website",
+    },
+  };
+}
+
 export const dynamic = "force-dynamic";
+
 export default async function Home({
   params,
 }: {
