@@ -142,7 +142,7 @@ export default function ProjectForm({ mode, technologies, initialData, onSubmitA
           className={inputClass}
         />
         <p id="slug-help" className="mt-1.5 text-xs leading-relaxed text-[#F4F6F8]/45">
-          Généré automatiquement depuis le titre français. Il doit être unique et sert pour les versions française et anglaise. Modifier le slug d’un projet publié change son adresse : l’ancien lien ne redirige pas automatiquement.
+          À la création, il est généré automatiquement depuis le titre français et reste modifiable. Il doit être unique et sert pour les versions française et anglaise. Modifier le slug d’un projet publié change son adresse : l’ancien lien ne redirige pas automatiquement.
         </p>
         {fieldError("slug")}
       </div>
