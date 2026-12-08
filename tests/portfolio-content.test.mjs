@@ -60,6 +60,7 @@ test("le CV s'ouvre en aperçu modal, avec nouvel onglet et téléchargement fac
   const route = await read("../src/app/cv/[locale]/route.ts");
   const hero = await read("../src/components/sections/Hero.tsx");
   const about = await read("../src/app/[locale]/about/page.tsx");
+  const proxy = await read("../src/proxy.ts");
   const fr = JSON.parse(await read("../messages/fr.json"));
   const en = JSON.parse(await read("../messages/en.json"));
 
@@ -71,6 +72,8 @@ test("le CV s'ouvre en aperçu modal, avec nouvel onglet et téléchargement fac
   assert.ok(preview.includes("download=1"));
   assert.ok(preview.includes('target="_blank"'));
   assert.ok(route.includes("cloudinary.api.resource"));
+  assert.ok(proxy.includes('pathname.startsWith("/cv/")'));
+  assert.ok(proxy.includes("return NextResponse.next()"));
   assert.ok(route.includes("Content-Disposition"));
   assert.ok(route.includes('shouldDownload ? "attachment" : "inline"'));
   assert.ok(route.includes('"public", "documents"'));
