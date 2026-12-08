@@ -33,7 +33,7 @@ export default function FeaturedProject({ project, locale }: Props) {
           object-contain plutôt que cover : marche pour un screenshot
           mobile en portrait comme pour une capture desktop en paysage,
           sans jamais rogner l'image. */}
-      <div className="relative aspect-[16/10] min-h-[280px] bg-[#0F1720] md:aspect-auto md:min-h-[480px]">
+      <div className="relative aspect-[16/10] min-h-[210px] bg-[#0F1720] sm:min-h-[280px] md:aspect-auto md:min-h-[480px]">
         {project.coverUrl ? (
           <Image
             src={project.coverUrl}
@@ -50,17 +50,17 @@ export default function FeaturedProject({ project, locale }: Props) {
         )}
       </div>
 
-      <div className="flex flex-col justify-center gap-4 p-8 md:p-10">
+      <div className="flex min-w-0 flex-col justify-center gap-4 p-5 sm:p-8 md:p-10">
         <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#4DFFA0]">
           {eyebrow}
         </span>
-        <h2 className="font-[var(--font-space-grotesk)] text-2xl text-[#F4F6F8] md:text-3xl">
+        <h2 className="break-words font-[var(--font-space-grotesk)] text-2xl text-[#F4F6F8] md:text-3xl">
           {project.title}
         </h2>
         <span className="font-mono text-xs uppercase tracking-wide text-[#F4F6F8]/40">
           {project.category}
         </span>
-        <p className="text-[#F4F6F8]/60">{project.description}</p>
+        <p className="break-words text-sm leading-relaxed text-[#F4F6F8]/60 sm:text-base">{project.description}</p>
 
         {project.technologies.length > 0 && (
           <div className="flex flex-wrap gap-2">
