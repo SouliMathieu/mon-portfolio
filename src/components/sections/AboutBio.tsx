@@ -8,9 +8,9 @@ type AboutBioProps = {
 
 export default function AboutBio({ title, bio, photoUrl }: AboutBioProps) {
   return (
-    <section className="flex flex-col lg:flex-row gap-12 items-start max-w-5xl mx-auto">
-      <div className="flex-shrink-0 mx-auto lg:mx-0">
-        <div className="relative w-64 h-64 rounded-card overflow-hidden glass-card">
+    <section className="mx-auto flex w-full max-w-5xl min-w-0 flex-col items-center gap-6 sm:gap-8 lg:flex-row lg:items-start lg:gap-12">
+      <div className="mx-auto shrink-0 lg:mx-0">
+        <div className="relative h-40 w-40 overflow-hidden rounded-card glass-card sm:h-52 sm:w-52 lg:h-64 lg:w-64">
           {photoUrl ? (
             <Image
               src={photoUrl}
@@ -31,7 +31,7 @@ export default function AboutBio({ title, bio, photoUrl }: AboutBioProps) {
         <h1 className="font-display text-4xl font-bold text-offwhite mb-6">
           {title}
         </h1>
-        <p className="text-offwhite/80 leading-relaxed whitespace-pre-line">
+        <p className="break-words text-sm leading-relaxed text-offwhite/80 sm:text-base whitespace-pre-line">
           {bio}
         </p>
       </div>
