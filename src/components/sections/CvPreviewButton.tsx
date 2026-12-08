@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { Download, ExternalLink, Eye, X } from "lucide-react";
 import Button from "@/components/ui/Button";
@@ -52,7 +53,7 @@ export default function CvPreviewButton({ locale }: CvPreviewButtonProps) {
         {t("cta_cv")}
       </Button>
 
-      {isOpen && (
+      {isOpen && typeof document !== "undefined" && createPortal(
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-[#07111f]/85 p-3 backdrop-blur-sm sm:p-6"
           role="presentation"
@@ -127,7 +128,8 @@ export default function CvPreviewButton({ locale }: CvPreviewButtonProps) {
               {t("cv_preview_hint")}
             </footer>
           </section>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );
