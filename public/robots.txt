@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+# Content Signals : autoriser l'indexation et l'utilisation en contexte IA,
+# sans autoriser l'entraînement ou le fine-tuning des modèles.
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+Sitemap: https://mathieusouli.com/sitemap.xml

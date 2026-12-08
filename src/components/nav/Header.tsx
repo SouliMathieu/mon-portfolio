@@ -28,14 +28,15 @@ export default function Header({ locale }: Props) {
   }, [open]);
 
   const links = [
-    { href: `/${locale}`, label: t('home') },
-    { href: `/${locale}/about`, label: t('about') },
-    { href: `/${locale}/skills`, label: t('skills') },
-    { href: `/${locale}/projects`, label: t('projects') },
+    { href: "/" + locale, label: t('home') },
+    { href: "/" + locale + "/about", label: t('about') },
+    { href: "/" + locale + "/skills", label: t('skills') },
+    { href: "/" + locale + "/projects", label: t('projects') },
+    { href: "/" + locale + "/contact", label: t('contact') },
   ];
 
   const isActive = (href: string) =>
-    href === `/${locale}` ? pathname === href : pathname.startsWith(href);
+    href === "/" + locale ? pathname === href : pathname.startsWith(href);
 
   const indicatorTransition = shouldReduceMotion
     ? { duration: 0 }
@@ -45,7 +46,7 @@ export default function Header({ locale }: Props) {
     <header className="fixed inset-x-0 top-0 z-50 h-20 bg-[#1B2838]/70 backdrop-blur-xl">
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-6">
         <Link
-          href={`/${locale}`}
+          href={"/" + locale}
           className="font-[var(--font-space-grotesk)] text-lg text-[#F4F6F8] transition-colors hover:text-[#4DFFA0]"
         >
           Mathieu Souli
@@ -58,11 +59,11 @@ export default function Header({ locale }: Props) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative pb-2 text-xs uppercase tracking-[0.08em] font-[var(--font-ibm-plex-mono)] transition-colors ${
+                className={"relative pb-2 text-xs uppercase tracking-[0.08em] font-[var(--font-ibm-plex-mono)] transition-colors " + (
                   active
                     ? 'text-[#4DFFA0]'
                     : 'text-[#F4F6F8]/60 hover:text-[#F4F6F8]'
-                }`}
+                )}
               >
                 {link.label}
                 {active && (
@@ -88,7 +89,6 @@ export default function Header({ locale }: Props) {
         </button>
       </div>
 
-      {/* Fin trait dégradé nébuleuse à la place d'une bordure plate */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-[#FF6B9D]/0 via-[#7B2FF7]/50 to-[#FF8A3D]/0" />
 
       <AnimatePresence>
@@ -107,11 +107,11 @@ export default function Header({ locale }: Props) {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={`rounded-lg px-3 py-2.5 text-xs uppercase tracking-[0.08em] font-[var(--font-ibm-plex-mono)] transition-colors ${
+                  className={"rounded-lg px-3 py-2.5 text-xs uppercase tracking-[0.08em] font-[var(--font-ibm-plex-mono)] transition-colors " + (
                     isActive(link.href)
                       ? 'bg-[#4DFFA0]/10 text-[#4DFFA0]'
                       : 'text-[#F4F6F8]/70 hover:bg-white/5'
-                  }`}
+                  )}
                 >
                   {link.label}
                 </Link>
