@@ -27,8 +27,8 @@ export default function AboutBio({ title, bio, photoUrl }: AboutBioProps) {
         </div>
       </div>
 
-      <div>
-        <h1 className="font-display text-4xl font-bold text-offwhite mb-6">
+      <div className="w-full min-w-0">
+        <h1 className="mb-4 break-words font-display text-3xl font-bold text-offwhite sm:mb-6 sm:text-4xl lg:text-5xl">
           {title}
         </h1>
         <p className="break-words text-sm leading-relaxed text-offwhite/80 sm:text-base whitespace-pre-line">
