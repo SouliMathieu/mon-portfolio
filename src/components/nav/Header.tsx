@@ -116,7 +116,7 @@ export default function Header({ locale }: Props) {
                   {link.label}
                 </Link>
               ))}
-              <div className="mt-2 border-t border-white/5 pt-3">
+              <div className="mt-2 border-t border-white/5 pt-3" onClick={() => setOpen(false)}>
                 <LocaleSwitcher locale={locale} />
               </div>
             </div>
