@@ -46,12 +46,12 @@ export default async function SkillsPage({
   }));
 
   return (
-    <main className="relative mx-auto max-w-6xl px-6 py-20 md:py-28">
-      <header className="mb-14 max-w-2xl">
+    <main className="relative mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 sm:py-20 md:py-28 lg:px-8">
+      <header className="mb-8 max-w-2xl sm:mb-14">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#4DFFA0]">
           {t('eyebrow')}
         </p>
-        <h1 className="mt-4 font-[var(--font-space-grotesk)] text-4xl text-[#F4F6F8] md:text-5xl">
+        <h1 className="mt-4 break-words font-[var(--font-space-grotesk)] text-3xl text-[#F4F6F8] sm:text-4xl md:text-5xl">
           {t('title')}
         </h1>
         <p className="mt-4 text-[#F4F6F8]/60 md:text-lg">{t('subtitle')}</p>
