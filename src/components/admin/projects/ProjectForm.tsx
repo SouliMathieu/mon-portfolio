@@ -111,8 +111,8 @@ export default function ProjectForm({ mode, technologies, initialData, onSubmitA
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8 max-w-3xl" noValidate>
-      <div className="grid grid-cols-2 gap-4">
+    <form onSubmit={handleSubmit} className="w-full max-w-3xl min-w-0 space-y-8" noValidate>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="titleFr" className={labelClass}>Titre (FR)</label>
           <input id="titleFr" value={titleFr} onChange={(event) => { setTitleFr(event.target.value); if (!slugTouched) setSlug(slugify(event.target.value)); }} aria-invalid={Boolean(fieldErrors.titleFr)} className={inputClass} />
@@ -125,8 +125,25 @@ export default function ProjectForm({ mode, technologies, initialData, onSubmitA
         </div>
       </div>
       <div>
-        <label htmlFor="slug" className={labelClass}>Adresse du projet (slug) <span className="text-[#F4F6F8]/40 text-xs">/projects/{slug || "..."}</span></label>
-        <input id="slug" value={slug} onChange={(event) => { setSlug(slugify(event.target.value)); setSlugTouched(true); }} aria-invalid={Boolean(fieldErrors.slug)} className={inputClass} />
+        <label htmlFor="slug" className={labelClass}>
+          Adresse du projet (slug) <span className="text-xs text-[#4DFFA0]">— obligatoire</span>
+          <span className="ml-2 text-xs text-[#F4F6F8]/40">/fr/projects/{slug || "..."}</span>
+        </label>
+        <input
+          id="slug"
+          value={slug}
+          onChange={(event) => { setSlug(slugify(event.target.value)); setSlugTouched(true); }}
+          aria-invalid={Boolean(fieldErrors.slug)}
+          aria-describedby="slug-help"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          required
+          className={inputClass}
+        />
+        <p id="slug-help" className="mt-1.5 text-xs leading-relaxed text-[#F4F6F8]/45">
+          Généré automatiquement depuis le titre français. Il doit être unique et sert pour les versions française et anglaise. Modifier le slug d’un projet publié change son adresse : l’ancien lien ne redirige pas automatiquement.
+        </p>
         {fieldError("slug")}
       </div>
       <div>
@@ -135,7 +152,7 @@ export default function ProjectForm({ mode, technologies, initialData, onSubmitA
           {CATEGORY_OPTIONS.map((item) => <option key={item.fr} value={item.fr}>{item.fr}</option>)}
         </select>
       </div>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="descriptionFr" className={labelClass}>Description (FR)</label>
           <textarea id="descriptionFr" value={descriptionFr} onChange={(event) => setDescriptionFr(event.target.value)} rows={5} aria-invalid={Boolean(fieldErrors.descriptionFr)} className={inputClass} />
@@ -147,7 +164,7 @@ export default function ProjectForm({ mode, technologies, initialData, onSubmitA
           {fieldError("descriptionEn")}
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="demoUrl" className={labelClass}>Lien de démonstration (facultatif)</label>
           <input id="demoUrl" type="url" value={demoUrl} onChange={(event) => setDemoUrl(event.target.value)} placeholder="https://" aria-invalid={Boolean(fieldErrors.demoUrl)} className={inputClass} />
