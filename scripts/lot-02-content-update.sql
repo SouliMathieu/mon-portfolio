@@ -76,3 +76,12 @@ ORDER BY `date` DESC;
 SELECT `id`, `slug`, `titleFr`, `titleEn`, `categoryFr`, `categoryEn`
 FROM `Project`
 ORDER BY `order` ASC, `id` ASC;
+
+-- Inventaire en lecture seule : technologies sans projet associé.
+-- Dans la relation Prisma implicite, A référence Project et B référence Technology.
+SELECT t.`id`, t.`name`, t.`level`, s.`titleFr` AS `bloc`
+FROM `Technology` t
+INNER JOIN `SkillBlock` s ON s.`id` = t.`skillBlockId`
+LEFT JOIN `_ProjectToTechnology` pt ON pt.`B` = t.`id`
+WHERE pt.`B` IS NULL
+ORDER BY s.`order`, t.`name`;
