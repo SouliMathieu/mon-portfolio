@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
     // Envoi email
     const emailResult = await resend.emails.send({
       from: "Portfolio <onboarding@resend.dev>",
-      to: "mathieusouli35@gmail.com",
+      to: "soulimathieu65@gmail.com",
       subject: `Nouveau message de ${name}`,
       html: `
         <h2>Nouveau message depuis le portfolio</h2>

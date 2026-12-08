@@ -1,6 +1,8 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
+import { auth } from "@/lib/auth";
+import { recommendedSkillCatalog, WATER_CREDIT_SLUG } from "@/lib/skill-catalog";
 import { revalidatePath } from "next/cache";
 
 function isUniqueConstraintError(err: unknown): boolean {
@@ -128,4 +130,94 @@ export async function updateTechnology(id: number, formData: FormData) {
 export async function deleteTechnology(id: number) {
   await prisma.technology.delete({ where: { id } });
   revalidateSkillsPaths();
+}
+/**
+ * Ajoute ou met à jour le catalogue proposé sans supprimer les compétences
+ * déjà présentes. Les niveaux 1 sont affichés comme « Notions ».
+ */
+export async function applyRecommendedSkillCatalog() {
+  const session = await auth();
+  const email = session?.user?.email?.trim().toLowerCase();
+  if (!email) throw new Error("Une session administrateur est nécessaire.");
+
+  const admin = await prisma.admin.findUnique({
+    where: { email },
+    select: { id: true },
+  });
+  if (!admin) throw new Error("Accès administrateur refusé.");
+
+  for (const block of recommendedSkillCatalog) {
+    const savedBlock = await prisma.skillBlock.upsert({
+      where: { slug: block.slug },
+      update: {},
+      create: {
+        slug: block.slug,
+        titleFr: block.titleFr,
+        titleEn: block.titleEn,
+        descriptionFr: block.descriptionFr,
+        descriptionEn: block.descriptionEn,
+        order: block.order,
+      },
+    });
+
+    for (const technology of block.technologies) {
+      await prisma.technology.upsert({
+        where: {
+          name_skillBlockId: {
+            name: technology.name,
+            skillBlockId: savedBlock.id,
+          },
+        },
+        update: {},
+        create: {
+          name: technology.name,
+          level: technology.level,
+          skillBlockId: savedBlock.id,
+        },
+      });
+    }
+  }
+
+  // Les technologies sans projet associé et les outils à confirmer restent
+  // explicitement au niveau « Notions ». Les autres niveaux déjà saisis sont conservés.
+  await prisma.technology.updateMany({
+    where: {
+      name: {
+        in: ["Google Earth Engine", "Leaflet / Mapbox GL", "Kafka", "Matlab", "Java", "Linux"],
+      },
+    },
+    data: { level: 1 },
+  });
+
+  // Water Credit AI est une application Flutter. Les associations précédentes
+  // avec Sentinel-2, NDVI et Machine Learning décrivaient des pistes du pitch,
+  // pas des fonctionnalités implémentées : elles sont donc remplacées.
+  const waterProject = await prisma.project.findUnique({
+    where: { slug: WATER_CREDIT_SLUG },
+    select: { slug: true },
+  });
+  const mobileBlock = await prisma.skillBlock.findUnique({
+    where: { slug: "mobile-development" },
+    select: { id: true },
+  });
+  if (waterProject && mobileBlock) {
+    const flutter = await prisma.technology.findUnique({
+      where: {
+        name_skillBlockId: {
+          name: "Flutter",
+          skillBlockId: mobileBlock.id,
+        },
+      },
+      select: { id: true },
+    });
+    if (flutter) {
+      await prisma.project.update({
+        where: { slug: WATER_CREDIT_SLUG },
+        data: { technologies: { set: [{ id: flutter.id }] } },
+      });
+    }
+  }
+
+  revalidateSkillsPaths();
+  return { success: true, message: "Catalogue ajouté. Les niveaux « Notions » peuvent être ajustés dans chaque bloc." };
 }

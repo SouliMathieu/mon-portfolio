@@ -63,8 +63,7 @@ export default function HeroContentForm({ heroContent }: Props) {
     <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-6 md:p-8 space-y-6 max-w-3xl">
       <div>
         <p className="text-sm text-[#F4F6F8]/80 font-medium mb-3">
-          Rôle / poste (sous le nom — ex. &quot;Ingénieur en
-          Géoinformation&quot;)
+          Rôle / poste (sous le nom — ex. &quot;Élève-ingénieur en Géoinformation&quot;)
         </p>
         <div className="grid grid-cols-2 gap-3">
           <div>

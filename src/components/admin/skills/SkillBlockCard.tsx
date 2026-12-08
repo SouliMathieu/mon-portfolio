@@ -248,7 +248,7 @@ export default function SkillBlockCard({ block }: SkillBlockCardProps) {
               >
                 {[1, 2, 3, 4, 5].map((lvl) => (
                   <option key={lvl} value={lvl}>
-                    Niveau {lvl}
+                    {lvl === 1 ? "Notions" : `Niveau ${lvl}`}
                   </option>
                 ))}
               </select>

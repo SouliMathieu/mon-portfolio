@@ -55,3 +55,12 @@ export function getCvUrls() {
     en: stableCvUrl(CV_EN_PUBLIC_ID),
   };
 }
+/** Vérifie côté serveur si un CV existe sur Cloudinary. */
+export async function cvExists(publicId: string): Promise<boolean> {
+  try {
+    await cloudinary.api.resource(publicId, { resource_type: "image", type: "upload" });
+    return true;
+  } catch {
+    return false;
+  }
+}

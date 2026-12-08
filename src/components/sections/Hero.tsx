@@ -4,6 +4,7 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { useTranslations } from "next-intl";
 import Button from "@/components/ui/Button";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
+import AvailabilityBanner from "@/components/sections/AvailabilityBanner";
 
 // Pas de modèle dédié en base pour les hackathons (un seul évènement à ce
 // jour) — à incrémenter manuellement si tu en fais un autre.
@@ -15,15 +16,9 @@ type HeroStats = {
   certifications: number;
 };
 
-type CvUrls = {
-  fr: string;
-  en: string;
-};
-
 type HeroProps = {
   locale: string;
   stats: HeroStats;
-  cvUrls: CvUrls;
   role?: string;
   tagline?: string;
   description?: string;
@@ -32,7 +27,6 @@ type HeroProps = {
 export default function Hero({
   locale,
   stats,
-  cvUrls,
   role,
   tagline,
   description,
@@ -59,7 +53,6 @@ export default function Hero({
     },
   ];
 
-  const cvHref = locale === "en" ? cvUrls.en : cvUrls.fr;
 
   const container: Variants = {
     hidden: {},
@@ -112,17 +105,13 @@ export default function Hero({
           {resolvedDescription}
         </motion.p>
 
+        <motion.div variants={item} className="mb-8">
+          <AvailabilityBanner locale={locale} />
+        </motion.div>
+
         <motion.div variants={item} className="flex flex-wrap gap-4 mb-14">
           <Button variant="primary" href={`/${locale}/projects`}>
             {t("cta_projects")}
-          </Button>
-          <Button
-            variant="secondary"
-            href={cvHref}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t("cta_cv")}
           </Button>
         </motion.div>
 

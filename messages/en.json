@@ -1,83 +1,102 @@
 {
   "nav": {
-    "home": "Accueil",
-    "about": "À propos",
-    "skills": "Compétences",
-    "projects": "Projets"
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects"
   },
   "hero": {
     "name": "Mathieu Souli",
-    "role": "Ingénieur en Géoinformation — GeoAI & Data Spatiale",
-    "tagline": "Je transforme la donnée satellite en décisions.",
-    "description": "Ingénieur en Géoinformation spécialisé en télédétection, SIG et GeoAI, je développe des solutions full stack qui exploitent la donnée spatiale à grande échelle. De l'analyse d'imagerie satellite à la mise en production d'applications web, mobiles et desktop.",
-    "cta_projects": "Voir mes projets",
-    "cta_cv": "Voir mon CV",
+    "role": "Geoinformation Engineering Student · GeoAI & Spatial Data",
+    "tagline": "Geoinformation · GIS · Remote Sensing · Development",
+    "description": "Geoinformation engineering student at FST Tangier (graduation expected in 2027), interested in GIS, remote sensing, GeoAI and application development. I also take on freelance projects.",
+    "cta_projects": "View my projects",
+    "cta_cv": "Download my CV",
+    "cta_contact": "Contact me",
+    "availability": "Available: final-year internship starting February 2027",
+    "availability_detail": "Six-month PFE internship · Morocco or France",
     "stats": {
-      "projects": "Projets réalisés",
-      "hackathons": "Hackathons",
+      "projects": "Projects",
+      "hackathons": "Hackathon",
       "technologies": "Technologies",
-      "certifications": "Certifications"
+      "certifications": "Courses and certificates"
     },
     "expertise": {
-      "fullstack": "Développement Full Stack",
-      "gis": "Géomatique & SIG",
+      "fullstack": "Full Stack Development",
+      "gis": "Geomatics & GIS",
       "geoai": "GeoAI & Data Science",
-      "satellite": "Satellites & Imagerie"
+      "satellite": "Satellites & Imagery"
     }
   },
   "about": {
-    "title": "À propos",
-    "bio": "Étudiant ingénieur en Géoinformation à la FST de Tanger (Université Abdelmalek Essaâdi), je me spécialise dans la Géo IA — Machine Learning et Deep Learning appliqués aux données géospatiales —, l'analyse Big Data spatial, la télédétection et le développement d'applications web et mobiles géolocalisées. Mon parcours m'a mené du nettoyage de données cadastrales sous AutoCAD et QGIS à la Direction Générale des Impôts du Burkina Faso, jusqu'au développement de Water Credit AI, une plateforme géospatiale combinant imagerie Sentinel-2, indices NDVI et machine learning, présentée lors du Hackathon UNESCO Water4Future. Je recherche aujourd'hui un stage PFA de 2 mois pour mettre ces compétences au service de projets à fort impact territorial ou environnemental.",
+    "title": "About",
+    "bio": "I am a geoinformation engineering student at the Faculty of Science and Technology of Tangier (FST Tangier). My engineering cycle runs from 2024 to 2027, with graduation expected in 2027. My interests include geographic information systems (GIS), remote sensing, spatial data analysis, GeoAI and application development.\n\nIn August and September 2025, I completed an internship at the Directorate General of Taxes in Burkina Faso. The work involved cadastral layers containing 1,349 parcels, 136 blocks and 3 sections, using coordinate reference system EPSG:32630.\n\nOn 26–27 February 2026, I took part in the UNESCO Water4Future Hackathon. Working remotely as part of a team, I contributed to a Flutter application called Water Credit AI within 48 hours. Detecting water stress using Sentinel-2/NDVI and machine learning was proposed in the pitch; it was not implemented in the application.\n\nFrom 13 July to 13 September 2026, I completed an internship at SISTICCA and contributed to the SmartFleetBPO prototype. The reported results for this prototype are based on simulated data; the prototype was not validated for production.\n\nMy academic background also includes a DEUST from FST Béni Mellal (2022–2024) and a 2022 science-track high school diploma (series D). I am a member of the election organising committee of CESAM Tangier for 2026–2027. I served as auditor for AEBM Tangier in 2024–2025.\n\nI am seeking a six-month final-year internship (PFE) starting in February 2027, in Morocco or France. I also take on freelance assignments.",
     "highlights": [
       {
-        "title": "Cycle Ingénieur — Géoinformation",
-        "period": "FST Tanger, 2025-Présent",
-        "description": "SIG, Télédétection, Géo IA, Big Data Spatial, PostGIS"
+        "title": "Geoinformation engineering cycle",
+        "period": "FST Tangier · 2024–2027",
+        "description": "Expected graduation in 2027."
       },
       {
-        "title": "Water Credit AI — Hackathon UNESCO Water4Future",
-        "period": "Février 2026",
-        "description": "Plateforme géospatiale NDVI/Sentinel-2 et ML pour la recommandation agricole, développée en 48h"
+        "title": "DEUST — Science and Technology",
+        "period": "FST Béni Mellal · 2022–2024",
+        "description": "DEUST obtained at FST Béni Mellal."
       },
       {
-        "title": "Stage — Service du Cadastre, DGI Burkina Faso",
-        "period": "Août-Sept. 2025",
-        "description": "Digitalisation et vectorisation de parcelles sous QGIS, production de données PostGIS"
+        "title": "Internship — Directorate General of Taxes",
+        "period": "Burkina Faso · August–September 2025",
+        "description": "Cadastral data: 1,349 parcels, 136 blocks and 3 sections · EPSG:32630."
       },
       {
-        "title": "Engagement associatif",
-        "period": "2024-2025",
-        "description": "Membre actif du Club Géoinformation FST Tanger, Commissaire aux comptes AEBM Tanger"
+        "title": "UNESCO Water4Future Hackathon",
+        "period": "26–27 February 2026",
+        "description": "Flutter application developed remotely by a team in 48 hours. Sentinel-2/NDVI and machine learning were pitch ideas, not implemented features."
+      },
+      {
+        "title": "SISTICCA Internship — SmartFleetBPO",
+        "period": "13 July–13 September 2026",
+        "description": "Contributed to a prototype. Reported results use simulated data; the prototype was not validated for production."
+      },
+      {
+        "title": "Community involvement",
+        "period": "AEBM Tangier · 2024–2025 / CESAM Tangier · 2026–2027",
+        "description": "Auditor for AEBM Tangier; member of the CESAM Tangier election organising committee."
+      },
+      {
+        "title": "Science-track high school diploma",
+        "period": "2022",
+        "description": "Series D high school diploma."
       }
     ],
     "contact": {
       "title": "Contact",
-      "form_name": "Nom",
-      "form_email": "Email",
+      "form_name": "Name",
+      "form_email": "Email address",
       "form_message": "Message",
-      "form_submit": "Envoyer",
-      "form_success": "Message envoyé avec succès !",
-      "form_error": "Une erreur est survenue, réessaie plus tard."
+      "form_submit": "Send",
+      "form_success": "Message sent successfully!",
+      "form_error": "Something went wrong. Please try again later."
     },
     "certifications": {
-      "verify": "Vérifier",
-      "showMore": "Voir plus ({count})",
-      "showLess": "Voir moins"
+      "verify": "Verify certificate",
+      "showMore": "Show all certificates ({count})",
+      "showLess": "Show less",
+      "shortCourses": "Short courses"
     }
   },
   "Skills": {
-    "eyebrow": "Expertise technique",
-    "title": "Compétences",
-    "subtitle": "Quatre domaines d'expertise, du développement full stack à l'analyse satellite, ancrés dans une pratique de terrain sur des projets réels."
+    "eyebrow": "Technical expertise",
+    "title": "Skills",
+    "subtitle": "Tools and methods across geomatics, remote sensing, data analysis and software development. Skills marked “Basic familiarity” are to be confirmed or further developed."
   },
   "Projects": {
-  "eyebrow": "Travaux réalisés",
-  "title": "Projets",
-  "subtitle": "Une sélection de projets mêlant géomatique, intelligence artificielle et développement full stack, du prototype de hackathon aux applications de terrain.",
-  "backToProjects": "Retour aux projets",
-  "viewDemo": "Voir la démo",
-  "viewCode": "Voir le code",
-  "aboutTitle": "À propos du projet",
-  "stackTitle": "Stack technique"
-}
+    "eyebrow": "Selected work",
+    "title": "Projects",
+    "subtitle": "A selection of projects across geomatics, remote sensing, data, artificial intelligence and software development.",
+    "backToProjects": "Back to projects",
+    "viewDemo": "View demo",
+    "viewCode": "View source code",
+    "aboutTitle": "About the project",
+    "stackTitle": "Technologies"
+  }
 }

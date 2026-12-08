@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { getCvUrls } from "@/lib/cloudinary";
 import Hero from "@/components/sections/Hero";
 import NebulaBackground from "@/components/sections/NebulaBackground";
 import GlobeLoader from "@/components/sections/GlobeLoader";
@@ -18,8 +17,6 @@ export default async function Home({
       prisma.technology.count(),
       prisma.certification.count(),
     ]);
-
-  const cvUrls = getCvUrls();
 
   const heroContent = await prisma.heroContent.findFirst();
   const heroTextProps = heroContent
@@ -48,7 +45,6 @@ export default async function Home({
             technologies: technologiesCount,
             certifications: certificationsCount,
           }}
-          cvUrls={cvUrls}
           {...heroTextProps}
         />
         <div className="hidden lg:block relative flex-shrink-0 pr-12">

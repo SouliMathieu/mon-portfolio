@@ -12,8 +12,9 @@ const MAX_LEVEL = 5;
  */
 export default function SignalLevel({ level, locale }: Props) {
   const clamped = Math.min(Math.max(level, 0), MAX_LEVEL);
-  const label =
-    locale === 'fr'
+  const label = clamped === 1
+    ? (locale === "fr" ? "Notions" : "Basic familiarity")
+    : locale === "fr"
       ? `Niveau ${clamped} sur ${MAX_LEVEL}`
       : `Level ${clamped} of ${MAX_LEVEL}`;
 

@@ -34,7 +34,14 @@ export default function TechnologyRow({ tech, locale }: Props) {
         )}
       </div>
 
-      <SignalLevel level={tech.level} locale={locale} />
+      <div className="flex items-center gap-2">
+        {tech.level === 1 && (
+          <span className="text-xs text-[#F4F6F8]/50">
+            {locale === "fr" ? "Notions" : "Basic familiarity"}
+          </span>
+        )}
+        <SignalLevel level={tech.level} locale={locale} />
+      </div>
     </div>
   );
 }

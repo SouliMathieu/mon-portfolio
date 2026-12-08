@@ -7,16 +7,19 @@
   },
   "hero": {
     "name": "Mathieu Souli",
-    "role": "Ingénieur en Géoinformation — GeoAI & Data Spatiale",
-    "tagline": "Je transforme la donnée satellite en décisions.",
-    "description": "Ingénieur en Géoinformation spécialisé en télédétection, SIG et GeoAI, je développe des solutions full stack qui exploitent la donnée spatiale à grande échelle. De l'analyse d'imagerie satellite à la mise en production d'applications web, mobiles et desktop.",
+    "role": "Élève-ingénieur en Géoinformation · GeoAI & Data Spatiale",
+    "tagline": "Géoinformation · SIG · Télédétection · Développement",
+    "description": "Élève-ingénieur en géoinformation à la FST de Tanger (diplôme prévu en 2027), je m'intéresse aux SIG, à la télédétection, à la GeoAI et au développement d'applications. Je réalise également des missions freelance.",
     "cta_projects": "Voir mes projets",
-    "cta_cv": "Voir mon CV",
+    "cta_cv": "Télécharger mon CV",
+    "cta_contact": "Me contacter",
+    "availability": "Disponible : stage de fin d'études, février 2027",
+    "availability_detail": "Stage PFE de 6 mois · Maroc ou France",
     "stats": {
-      "projects": "Projets réalisés",
-      "hackathons": "Hackathons",
+      "projects": "Projets présentés",
+      "hackathons": "Hackathon",
       "technologies": "Technologies",
-      "certifications": "Certifications"
+      "certifications": "Cours et certificats"
     },
     "expertise": {
       "fullstack": "Développement Full Stack",
@@ -27,57 +30,73 @@
   },
   "about": {
     "title": "À propos",
-    "bio": "Étudiant ingénieur en Géoinformation à la FST de Tanger (Université Abdelmalek Essaâdi), je me spécialise dans la Géo IA — Machine Learning et Deep Learning appliqués aux données géospatiales —, l'analyse Big Data spatial, la télédétection et le développement d'applications web et mobiles géolocalisées. Mon parcours m'a mené du nettoyage de données cadastrales sous AutoCAD et QGIS à la Direction Générale des Impôts du Burkina Faso, jusqu'au développement de Water Credit AI, une plateforme géospatiale combinant imagerie Sentinel-2, indices NDVI et machine learning, présentée lors du Hackathon UNESCO Water4Future. Je recherche aujourd'hui un stage PFA de 2 mois pour mettre ces compétences au service de projets à fort impact territorial ou environnemental.",
+    "bio": "Je suis élève-ingénieur en géoinformation à la Faculté des Sciences et Techniques de Tanger (FST Tanger). Mon cycle ingénieur se déroule de 2024 à 2027, avec un diplôme prévu en 2027. Je m'intéresse aux systèmes d'information géographique (SIG), à la télédétection, à l'analyse de données spatiales, à la GeoAI et au développement d'applications.\n\nEn août et septembre 2025, j'ai effectué un stage à la Direction Générale des Impôts du Burkina Faso. Le travail portait sur des couches cadastrales comprenant 1 349 parcelles, 136 îlots et 3 sections, dans le système de coordonnées EPSG:32630.\n\nLes 26 et 27 février 2026, j'ai participé au Water4Future Hackathon de l'UNESCO. En équipe et à distance, j'ai contribué en 48 heures à une application Flutter appelée Water Credit AI. La détection du stress hydrique à partir de Sentinel-2/NDVI et du machine learning était une piste présentée dans le pitch ; elle n'a pas été implémentée dans l'application.\n\nDu 13 juillet au 13 septembre 2026, j'ai effectué un stage chez SISTICCA et contribué au prototype SmartFleetBPO. Les résultats communiqués pour ce prototype reposent sur des données simulées ; le prototype n'a pas été validé en production.\n\nMon parcours comprend également un DEUST à la FST de Béni Mellal (2022–2024) et un baccalauréat série D obtenu en 2022. Je suis membre du comité d'organisation des élections du CESAM Tanger pour 2026–2027. J'ai exercé comme commissaire aux comptes de l'AEBM Tanger en 2024–2025.\n\nJe recherche un stage de fin d'études (PFE) de six mois à partir de février 2027, au Maroc ou en France. Je réalise également des missions freelance.",
     "highlights": [
       {
-        "title": "Cycle Ingénieur — Géoinformation",
-        "period": "FST Tanger, 2025-Présent",
-        "description": "SIG, Télédétection, Géo IA, Big Data Spatial, PostGIS"
+        "title": "Cycle ingénieur en géoinformation",
+        "period": "FST Tanger · 2024–2027",
+        "description": "Diplôme prévu en 2027."
       },
       {
-        "title": "Water Credit AI — Hackathon UNESCO Water4Future",
-        "period": "Février 2026",
-        "description": "Plateforme géospatiale NDVI/Sentinel-2 et ML pour la recommandation agricole, développée en 48h"
+        "title": "DEUST — Sciences et techniques",
+        "period": "FST Béni Mellal · 2022–2024",
+        "description": "DEUST obtenu à la FST Béni Mellal."
       },
       {
-        "title": "Stage — Service du Cadastre, DGI Burkina Faso",
-        "period": "Août-Sept. 2025",
-        "description": "Digitalisation et vectorisation de parcelles sous QGIS, production de données PostGIS"
+        "title": "Stage — Direction Générale des Impôts",
+        "period": "Burkina Faso · août–septembre 2025",
+        "description": "Données cadastrales : 1 349 parcelles, 136 îlots et 3 sections · EPSG:32630."
       },
       {
-        "title": "Engagement associatif",
-        "period": "2024-2025",
-        "description": "Membre actif du Club Géoinformation FST Tanger, Commissaire aux comptes AEBM Tanger"
+        "title": "Water4Future Hackathon UNESCO",
+        "period": "26–27 février 2026",
+        "description": "Application Flutter développée à distance en équipe en 48 h. Sentinel-2/NDVI et machine learning étaient une piste du pitch, non implémentée."
+      },
+      {
+        "title": "Stage SISTICCA — SmartFleetBPO",
+        "period": "13 juillet–13 septembre 2026",
+        "description": "Contribution à un prototype. Résultats calculés sur données simulées ; prototype non validé en production."
+      },
+      {
+        "title": "Engagements associatifs",
+        "period": "AEBM Tanger · 2024–2025 / CESAM Tanger · 2026–2027",
+        "description": "Commissaire aux comptes de l'AEBM Tanger ; membre du comité d'organisation des élections du CESAM Tanger."
+      },
+      {
+        "title": "Baccalauréat série D",
+        "period": "2022",
+        "description": "Baccalauréat série D."
       }
     ],
     "contact": {
       "title": "Contact",
       "form_name": "Nom",
-      "form_email": "Email",
+      "form_email": "Adresse e-mail",
       "form_message": "Message",
       "form_submit": "Envoyer",
       "form_success": "Message envoyé avec succès !",
       "form_error": "Une erreur est survenue, réessaie plus tard."
     },
     "certifications": {
-      "verify": "Vérifier",
-      "showMore": "Voir plus ({count})",
-      "showLess": "Voir moins"
+      "verify": "Vérifier le certificat",
+      "showMore": "Voir tous les certificats ({count})",
+      "showLess": "Réduire",
+      "shortCourses": "Cours courts"
     }
   },
   "Skills": {
     "eyebrow": "Expertise technique",
     "title": "Compétences",
-    "subtitle": "Quatre domaines d'expertise, du développement full stack à l'analyse satellite, ancrés dans une pratique de terrain sur des projets réels."
+    "subtitle": "Outils et méthodes en géomatique, télédétection, analyse de données et développement. Les niveaux « Notions » signalent les compétences à confirmer ou à approfondir."
   },
   "Projects": {
-  "eyebrow": "Travaux réalisés",
-  "title": "Projets",
-  "subtitle": "Une sélection de projets mêlant géomatique, intelligence artificielle et développement full stack, du prototype de hackathon aux applications de terrain.",
-  "backToProjects": "Retour aux projets",
-  "viewDemo": "Voir la démo",
-  "viewCode": "Voir le code",
-  "aboutTitle": "À propos du projet",
-  "stackTitle": "Stack technique"
-}
+    "eyebrow": "Travaux réalisés",
+    "title": "Projets",
+    "subtitle": "Une sélection de projets mêlant géomatique, télédétection, données, intelligence artificielle et développement.",
+    "backToProjects": "Retour aux projets",
+    "viewDemo": "Voir la démo",
+    "viewCode": "Voir le code",
+    "aboutTitle": "À propos du projet",
+    "stackTitle": "Technologies utilisées"
+  }
 }
