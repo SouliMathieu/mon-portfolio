@@ -1,0 +1,46 @@
+name: Audit npm temporaire
+
+on:
+  push:
+    branches:
+      - chore/nextjs-16-5-1-security
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installer exactement le lockfile
+        run: npm ci --ignore-scripts
+      - name: Analyser toutes les dépendances
+        shell: bash
+        run: |
+          npm audit --json > /tmp/audit-all.json || true
+          node -e '
+            const a = require("/tmp/audit-all.json");
+            console.log("ALL_SEVERITIES", JSON.stringify(a.metadata?.vulnerabilities ?? {}));
+            for (const [name, v] of Object.entries(a.vulnerabilities ?? {})) {
+              const via = (v.via ?? []).map(x => typeof x === "string" ? x : (x.name + ": " + x.title));
+              console.log([name, v.severity, v.isDirect ? "direct" : "transitive", "fix=" + JSON.stringify(v.fixAvailable), via.join(" | ")].join("\t"));
+            }
+          '
+      - name: Analyser les dépendances de production
+        shell: bash
+        run: |
+          npm audit --omit=dev --json > /tmp/audit-prod.json || true
+          node -e '
+            const a = require("/tmp/audit-prod.json");
+            console.log("PRODUCTION_SEVERITIES", JSON.stringify(a.metadata?.vulnerabilities ?? {}));
+            for (const [name, v] of Object.entries(a.vulnerabilities ?? {})) {
+              const via = (v.via ?? []).map(x => typeof x === "string" ? x : (x.name + ": " + x.title));
+              console.log([name, v.severity, v.isDirect ? "direct" : "transitive", "fix=" + JSON.stringify(v.fixAvailable), via.join(" | ")].join("\t"));
+            }
+          '
