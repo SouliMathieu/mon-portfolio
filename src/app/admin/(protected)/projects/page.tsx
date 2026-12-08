@@ -32,8 +32,9 @@ export default async function AdminProjectsPage() {
         </Link>
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl overflow-hidden">
-        <table className="w-full text-left">
+      <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl">
+        <div className="overflow-x-auto" role="region" aria-label="Liste des projets" tabIndex={0}>
+        <table className="w-full min-w-[720px] text-left">
           <thead>
             <tr className="border-b border-white/10 text-xs uppercase tracking-wide text-[#F4F6F8]/50 font-[var(--font-ibm-plex-mono)]">
               <th className="px-6 py-4 font-medium">Projet</th>
@@ -49,6 +50,7 @@ export default async function AdminProjectsPage() {
             ))}
           </tbody>
         </table>
+        </div>
 
         {projects.length === 0 && (
           <p className="px-6 py-12 text-center text-sm text-[#F4F6F8]/50">
