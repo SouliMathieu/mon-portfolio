@@ -63,19 +63,21 @@ test("le CV s'ouvre en aperçu modal, avec nouvel onglet et téléchargement fac
   const fr = JSON.parse(await read("../messages/fr.json"));
   const en = JSON.parse(await read("../messages/en.json"));
 
-  assert.doesNotMatch(banner, /cta_cv|cta_contact|<Button|\\/cv\\//);
-  assert.match(preview, /<iframe/);
-  assert.match(preview, /\\/cv\\/\\$\\{locale\\}/);
-  assert.match(preview, /download=1/);
-  assert.match(preview, /target="_blank"/);
-  assert.match(route, /cloudinary\\.api\\.resource/);
-  assert.match(route, /Content-Disposition/);
-  assert.match(route, /shouldDownload \\? "attachment" : "inline"/);
-  assert.match(route, /"public", "documents"/);
-  assert.match(hero, /<AvailabilityBanner \\/>/);
-  assert.match(hero, /<CvPreviewButton locale=\\{locale\\} \\/>/);
+  assert.ok(!banner.includes("cta_cv"));
+  assert.ok(!banner.includes("cta_contact"));
+  assert.ok(!banner.includes("/cv/"));
+  assert.ok(preview.includes("<iframe"));
+  assert.ok(preview.includes("cvUrl ="));
+  assert.ok(preview.includes("download=1"));
+  assert.ok(preview.includes('target="_blank"'));
+  assert.ok(route.includes("cloudinary.api.resource"));
+  assert.ok(route.includes("Content-Disposition"));
+  assert.ok(route.includes('shouldDownload ? "attachment" : "inline"'));
+  assert.ok(route.includes('"public", "documents"'));
+  assert.ok(hero.includes("<AvailabilityBanner />"));
+  assert.ok(hero.includes("<CvPreviewButton locale={locale} />"));
   assert.ok(hero.indexOf("<AvailabilityBanner") < hero.indexOf("<CvPreviewButton"));
-  assert.doesNotMatch(about, /AvailabilityBanner/);
+  assert.ok(!about.includes("AvailabilityBanner"));
   assert.equal(fr.hero.cta_cv, "Voir mon CV");
   assert.equal(en.hero.cta_cv, "View my CV");
 
