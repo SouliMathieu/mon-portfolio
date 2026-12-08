@@ -112,7 +112,7 @@ export default function ProjectForm({ mode, technologies, initialData, onSubmitA
 
   return (
     <form onSubmit={handleSubmit} className="w-full max-w-3xl min-w-0 space-y-8" noValidate>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div>
           <label htmlFor="titleFr" className={labelClass}>Titre (FR)</label>
           <input id="titleFr" value={titleFr} onChange={(event) => { setTitleFr(event.target.value); if (!slugTouched) setSlug(slugify(event.target.value)); }} aria-invalid={Boolean(fieldErrors.titleFr)} className={inputClass} />
@@ -152,7 +152,7 @@ export default function ProjectForm({ mode, technologies, initialData, onSubmitA
           {CATEGORY_OPTIONS.map((item) => <option key={item.fr} value={item.fr}>{item.fr}</option>)}
         </select>
       </div>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div>
           <label htmlFor="descriptionFr" className={labelClass}>Description (FR)</label>
           <textarea id="descriptionFr" value={descriptionFr} onChange={(event) => setDescriptionFr(event.target.value)} rows={5} aria-invalid={Boolean(fieldErrors.descriptionFr)} className={inputClass} />
@@ -164,7 +164,7 @@ export default function ProjectForm({ mode, technologies, initialData, onSubmitA
           {fieldError("descriptionEn")}
         </div>
       </div>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div>
           <label htmlFor="demoUrl" className={labelClass}>Lien de démonstration (facultatif)</label>
           <input id="demoUrl" type="url" value={demoUrl} onChange={(event) => setDemoUrl(event.target.value)} placeholder="https://" aria-invalid={Boolean(fieldErrors.demoUrl)} className={inputClass} />
