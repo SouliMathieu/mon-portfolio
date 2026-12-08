@@ -12,7 +12,7 @@ export default function AvailabilityBanner({
   const t = useTranslations("hero");
 
   return (
-    <div
+    <section
       aria-label={t("availability")}
       className={`flex items-start gap-3 border-l-2 border-[#4DFFA0]/70 py-1 pl-4 ${className}`}
     >
@@ -31,6 +31,6 @@ export default function AvailabilityBanner({
           {t("availability_detail")}
         </p>
       </div>
-    </div>
+    </section>
   );
 }
