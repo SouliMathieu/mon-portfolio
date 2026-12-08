@@ -294,7 +294,7 @@ export default function AboutForm({ initialData }: AboutFormProps) {
 
       {/* CV */}
       <div>
-        <label className={labelClass}>CV téléchargeable</label>
+        <label className={labelClass}>CV consultable</label>
         <div className="space-y-3">
           <CvUploadField
             label="CV (FR)"
@@ -312,9 +312,8 @@ export default function AboutForm({ initialData }: AboutFormProps) {
           />
         </div>
         <p className="text-xs text-[#F4F6F8]/40 mt-2">
-          Le bouton &quot;Télécharger CV&quot; du site public pointe toujours
-          vers ces mêmes fichiers — inutile de toucher au code après un
-          remplacement.
+          Sur le site public, le CV s’ouvre d’abord en aperçu. Le visiteur
+          peut ensuite choisir de l’ouvrir dans un nouvel onglet ou de le télécharger.
         </p>
       </div>
 
