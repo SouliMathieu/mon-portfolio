@@ -338,7 +338,7 @@ export default function AboutForm({ initialData }: AboutFormProps) {
       </div>
 
       {/* Titre de la page */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div>
           <label className={labelClass}>Titre de la page (FR)</label>
           <input
@@ -360,7 +360,7 @@ export default function AboutForm({ initialData }: AboutFormProps) {
       </div>
 
       {/* Bio */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div>
           <label className={labelClass}>Biographie (FR)</label>
           <textarea
@@ -407,7 +407,7 @@ export default function AboutForm({ initialData }: AboutFormProps) {
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <div className="space-y-2">
                   <div>
                     <span className={miniLabelClass}>Titre (FR)</span>
@@ -495,7 +495,7 @@ export default function AboutForm({ initialData }: AboutFormProps) {
       </div>
 
       {/* Contact */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div>
           <label className={labelClass}>Email</label>
           <input
