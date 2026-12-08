@@ -36,6 +36,13 @@ export default auth((req) => {
     return NextResponse.next();
   }
 
+  // Les routes PDF /cv/fr et /cv/en ne sont pas localisées par next-intl.
+  // Sans cette exception, le middleware ajoute /fr ou /en au chemin et
+  // redirige vers une URL inexistante (/fr/cv/fr, /en/cv/en).
+  if (pathname === "/cv" || pathname.startsWith("/cv/")) {
+    return NextResponse.next();
+  }
+
   // Reste du site : routing next-intl
   return intlMiddleware(req);
 });
