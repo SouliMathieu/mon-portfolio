@@ -12,7 +12,7 @@ export default function AvailabilityBanner({ locale, className = "" }: Availabil
   const t = useTranslations("hero");
   return (
     <section
-      aria-label={isEn ? "Internship availability" : "Disponibilité pour un stage"}
+      aria-label={t("availability")}
       className={`rounded-2xl border border-[#4DFFA0]/25 bg-[#4DFFA0]/[0.06] px-5 py-4 ${className}`}
     >
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
