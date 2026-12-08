@@ -11,10 +11,10 @@
     "tagline": "Geoinformation · GIS · Remote Sensing · Development",
     "description": "Geoinformation engineering student at FST Tangier (graduation expected in 2027), interested in GIS, remote sensing, GeoAI and application development. I also take on freelance projects.",
     "cta_projects": "View my projects",
-    "cta_cv": "Download my CV",
+    "cta_cv": "View my CV",
     "cta_contact": "Contact me",
-    "availability": "Available: final-year internship starting February 2027",
-    "availability_detail": "Six-month PFE internship · Morocco or France",
+    "availability": "Seeking a final-year internship (PFE)",
+    "availability_detail": "6 months · from February 2027 · Morocco or France",
     "stats": {
       "projects": "Projects",
       "hackathons": "Hackathon",
@@ -26,7 +26,14 @@
       "gis": "Geomatics & GIS",
       "geoai": "GeoAI & Data Science",
       "satellite": "Satellites & Imagery"
-    }
+    },
+    "cv_preview_title": "My CV",
+    "cv_preview_subtitle": "Online preview",
+    "cv_download": "Download CV",
+    "cv_new_tab": "Open in a new tab",
+    "cv_new_tab_short": "New tab",
+    "cv_close": "Close preview",
+    "cv_preview_hint": "You can view the CV here, open it in a new tab, or download it."
   },
   "about": {
     "title": "About",
