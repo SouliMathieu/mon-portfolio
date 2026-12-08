@@ -39,22 +39,6 @@ export function uploadBuffer(
   });
 }
 
-function stableCvUrl(publicId: string): string {
-  return cloudinary.url(publicId, {
-    resource_type: "image", // Cloudinary traite les PDF comme des "image"
-    format: "pdf",
-    secure: true,
-  });
-}
-
-// À appeler depuis un Server Component (jamais depuis un Client Component :
-// ça embarquerait le SDK Cloudinary et ses secrets côté navigateur).
-export function getCvUrls() {
-  return {
-    fr: stableCvUrl(CV_FR_PUBLIC_ID),
-    en: stableCvUrl(CV_EN_PUBLIC_ID),
-  };
-}
 /** Vérifie côté serveur si un CV existe sur Cloudinary. */
 export async function cvExists(publicId: string): Promise<boolean> {
   try {
