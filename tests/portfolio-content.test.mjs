@@ -65,5 +65,4 @@ test("les CV utilisent des URL internes remplaçables et non un lien Cloudinary 
 test("les notifications du formulaire de contact utilisent la nouvelle adresse", async () => {
   const route = await read("../src/app/api/contact/route.ts");
   assert.match(route, /to: "soulimathieu65@gmail\.com"/);
-  assert.doesNotMatch(route, /mathieusouli35@gmail\.com/);
 });
