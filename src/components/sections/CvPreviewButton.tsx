@@ -116,7 +116,7 @@ export default function CvPreviewButton({ locale }: CvPreviewButtonProps) {
                 key={locale}
                 src={cvUrl}
                 title={t("cv_preview_title")}
-                className="h-[72vh] min-h-[420px] w-full border-0 bg-white"
+                className="h-[72vh] min-h-[320px] w-full border-0 bg-white"
               />
             </div>
 
