@@ -111,7 +111,7 @@ export default function Hero({
           <AvailabilityBanner />
         </motion.div>
 
-        <motion.div variants={item} className="mb-6 flex flex-wrap items-center gap-3">
+        <motion.div variants={item} className="mb-14 flex flex-wrap items-center gap-3">
           <CvPreviewButton locale={locale} />
           <Button variant="secondary" href={`/${locale}/about#contact`}>
             {t("cta_contact")}
@@ -123,7 +123,6 @@ export default function Hero({
             {t("cta_projects")} <span aria-hidden="true">→</span>
           </Link>
         </motion.div>
-        <motion.div variants={item} className="mb-14" />
 
         <motion.div
           variants={item}
