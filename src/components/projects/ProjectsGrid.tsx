@@ -42,11 +42,11 @@ export default function ProjectsGrid({ projects, locale }: Props) {
   const filtered = selected ? rest.filter((p) => p.category === selected) : rest;
 
   return (
-    <div className="space-y-14">
+    <div className="space-y-10 sm:space-y-14">
       {featured && <FeaturedProject project={featured} locale={locale} />}
 
       <div>
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-8 sm:gap-4">
           <CategoryFilter
             categories={categories}
             selected={selected}
@@ -58,7 +58,7 @@ export default function ProjectsGrid({ projects, locale }: Props) {
           </span>
         </div>
 
-        <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <motion.div layout className="grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filtered.map((project) => (
               <motion.div
