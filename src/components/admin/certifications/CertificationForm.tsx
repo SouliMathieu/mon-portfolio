@@ -123,7 +123,7 @@ export default function CertificationForm({
           required
           className={inputClass}
         />
-        <p className="mt-1 text-xs text-[#F4F6F8]/40">Utilise le même libellé pour tous les cours d’un même programme. Pour la spécialisation GIS, indique Coursera · University of Toronto / Esri ; ne renseigne pas Esri seul comme organisme de délivrance.</p>
+        <p className="mt-1 text-xs text-[#F4F6F8]/40">Utilise le même libellé pour tous les cours d’un même programme : « Coursera · University of Toronto / Esri — GIS, Mapping, and Spatial Analysis », « Google Cloud · Preparing for Google Cloud Certification: Cloud Data Engineer » ou « IBM ». Ne renseigne pas Esri seul comme organisme de délivrance.</p>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
