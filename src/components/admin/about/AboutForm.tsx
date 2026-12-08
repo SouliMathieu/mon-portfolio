@@ -150,7 +150,15 @@ export default function AboutForm({ initialData }: AboutFormProps) {
   const [cvEnFile, setCvEnFile] = useState<File | null>(null);
   const [newPhotoPreview, setNewPhotoPreview] = useState<string | null>(null);
 
-  useEffect(() => {\n    if (!newPhoto) {\n      setNewPhotoPreview(null);\n      return;\n    }\n    const objectUrl = URL.createObjectURL(newPhoto);\n    setNewPhotoPreview(objectUrl);\n    return () => URL.revokeObjectURL(objectUrl);\n  }, [newPhoto]);
+  useEffect(() => {
+    if (!newPhoto) {
+      setNewPhotoPreview(null);
+      return;
+    }
+    const objectUrl = URL.createObjectURL(newPhoto);
+    setNewPhotoPreview(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [newPhoto]);
 
   const inputClass =
     "w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-sm text-[#F4F6F8] outline-none focus:border-[#4DFFA0] transition-colors";
