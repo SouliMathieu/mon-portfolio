@@ -8,6 +8,17 @@ import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 
 const ReactGlobe = dynamic(() => import("react-globe.gl"), { ssr: false });
 
+interface GlobeControls {
+  autoRotate: boolean;
+  autoRotateSpeed: number;
+}
+
+interface GlobeApi {
+  controls(): GlobeControls;
+  pointOfView(view: { lat: number; lng: number; altitude: number }): void;
+  scene(): THREE.Scene;
+}
+
 interface ProjectPoint {
   lat: number;
   lng: number;
@@ -33,7 +44,7 @@ const ORBIT_INCLINATION = 0.5;
 const TARGET_SIZE = 12;
 
 export default function Globe() {
-  const globeRef = useRef<any>(null);
+  const globeRef = useRef<GlobeApi | null>(null);
   const satelliteRef = useRef<THREE.Object3D | null>(null);
   const [globeReady, setGlobeReady] = useState(false);
 
@@ -58,6 +69,7 @@ export default function Globe() {
       return;
     }
 
+    const globe = globeRef.current;
     const isMobile = window.innerWidth < 1024;
 
     console.log("Globe prêt, initialisation du satellite...");
@@ -66,9 +78,9 @@ export default function Globe() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    globeRef.current.controls().autoRotate = !prefersReducedMotion;
-    globeRef.current.controls().autoRotateSpeed = 0.5;
-    globeRef.current.pointOfView({ lat: 30, lng: 10, altitude: 2.2 });
+    globe.controls().autoRotate = !prefersReducedMotion;
+    globe.controls().autoRotateSpeed = 0.5;
+    globe.pointOfView({ lat: 30, lng: 10, altitude: 2.2 });
 
     if (isMobile) return;
 
@@ -95,7 +107,7 @@ export default function Globe() {
         const scaleFactor = TARGET_SIZE / maxDimension;
         satelliteObject.scale.setScalar(scaleFactor);
 
-        globeRef.current.scene().add(satelliteObject);
+        globe.scene().add(satelliteObject);
         satelliteRef.current = satelliteObject;
 
         let angle = 0;
@@ -131,7 +143,7 @@ export default function Globe() {
     return () => {
       cancelAnimationFrame(frameId);
       if (satelliteObject) {
-        globeRef.current?.scene().remove(satelliteObject);
+        globe.scene().remove(satelliteObject);
       }
     };
   }, [globeReady]);
