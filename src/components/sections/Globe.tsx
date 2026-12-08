@@ -150,8 +150,7 @@ export default function Globe() {
     };
   }, [globeReady]);
 
-  const handlePointClick = (point: object) => {
-    const p = point as ProjectPoint;
+  const handlePointClick = (_point: object) => {
     // Le point conserve son interaction sans imposer de navigation inattendue.
   };
 
