@@ -69,11 +69,11 @@ test("le slug du projet est obligatoire, unique et prérempli depuis le titre fr
   const validation = await read("../src/lib/validations/project.ts");
   const form = await read("../src/components/admin/projects/ProjectForm.tsx");
 
-  assert.match(validation, /slug: z\\.string\\(\\)\\.trim\\(\\)\\.min\\(1, "Le slug est obligatoire\\."/);
-  assert.match(validation, /slug: z\\.string[\\s\\S]*?\\.regex\\(/);
-  assert.match(form, /setSlug\\(slugify\\(event\\.target\\.value\\)\\)/);
-  assert.match(form, /if \\(!slugTouched\\) setSlug\\(slugify\\(event\\.target\\.value\\)\\)/);
-  assert.match(form, /aria-describedby="slug-help"/);
-  assert.match(form, /obligatoire/);
-  assert.match(form, /l'ancien lien ne redirige pas automatiquement/i);
+  assert.ok(validation.includes('slug: z.string().trim().min(1, "Le slug est obligatoire."'));
+  assert.ok(validation.includes('.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/'));
+  assert.ok(form.includes('setSlug(slugify(event.target.value))'));
+  assert.ok(form.includes('if (!slugTouched) setSlug(slugify(event.target.value))'));
+  assert.ok(form.includes('aria-describedby="slug-help"'));
+  assert.ok(form.includes("— obligatoire"));
+  assert.ok(form.includes("l’ancien lien ne redirige pas automatiquement"));
 });
