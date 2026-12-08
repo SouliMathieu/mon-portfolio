@@ -85,8 +85,10 @@ export async function GET(
 
   try {
     const pdf = await loadCv(locale);
+    const body = new ArrayBuffer(pdf.byteLength);
+    new Uint8Array(body).set(pdf);
 
-    return new NextResponse(pdf, {
+    return new NextResponse(body, {
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": `${shouldDownload ? "attachment" : "inline"}; filename="${filename}"`,
