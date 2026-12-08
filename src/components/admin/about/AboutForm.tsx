@@ -149,16 +149,11 @@ export default function AboutForm({ initialData }: AboutFormProps) {
   const [cvFrFile, setCvFrFile] = useState<File | null>(null);
   const [cvEnFile, setCvEnFile] = useState<File | null>(null);
   const [newPhotoPreview, setNewPhotoPreview] = useState<string | null>(null);
+  const previewUrlRef = useRef<string | null>(null);
 
-  useEffect(() => {
-    if (!newPhoto) {
-      setNewPhotoPreview(null);
-      return;
-    }
-    const objectUrl = URL.createObjectURL(newPhoto);
-    setNewPhotoPreview(objectUrl);
-    return () => URL.revokeObjectURL(objectUrl);
-  }, [newPhoto]);
+  useEffect(() => () => {
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current);
+  }, []);
 
   const inputClass =
     "w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-sm text-[#F4F6F8] outline-none focus:border-[#4DFFA0] transition-colors";
@@ -183,13 +178,26 @@ export default function AboutForm({ initialData }: AboutFormProps) {
     setHighlights((prev) => prev.filter((_, i) => i !== index));
   };
 
+  const clearNewPhotoPreview = () => {
+    if (previewUrlRef.current) {
+      URL.revokeObjectURL(previewUrlRef.current);
+      previewUrlRef.current = null;
+    }
+    setNewPhotoPreview(null);
+  };
+
   const handlePhotoChange = (file: File | null) => {
     if (!file) return;
+    clearNewPhotoPreview();
+    const objectUrl = URL.createObjectURL(file);
+    previewUrlRef.current = objectUrl;
+    setNewPhotoPreview(objectUrl);
     setNewPhoto(file);
     setRemovePhoto(false);
   };
 
   const handleRemovePhoto = () => {
+    clearNewPhotoPreview();
     setPhotoUrl(null);
     setNewPhoto(null);
     setRemovePhoto(true);
@@ -240,6 +248,7 @@ export default function AboutForm({ initialData }: AboutFormProps) {
       try {
         await updateAboutContent(formData);
         setSaved(true);
+        clearNewPhotoPreview();
         setNewPhoto(null);
         setRemovePhoto(false);
         setCvFrFile(null);
