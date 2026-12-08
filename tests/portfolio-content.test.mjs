@@ -68,6 +68,7 @@ test("le CV s'ouvre en aperçu modal, avec nouvel onglet et téléchargement fac
   assert.ok(!banner.includes("cta_contact"));
   assert.ok(!banner.includes("/cv/"));
   assert.ok(preview.includes("<iframe"));
+  assert.ok(preview.includes("createPortal"));
   assert.ok(preview.includes("cvUrl ="));
   assert.ok(preview.includes("download=1"));
   assert.ok(preview.includes('target="_blank"'));
