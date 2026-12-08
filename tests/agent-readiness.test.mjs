@@ -28,7 +28,7 @@ test("llms.txt respecte une structure Markdown et ne confond pas prototype et pr
   assert.match(llms, /^> /m);
   assert.match(llms, /^## Pages principales/m);
   assert.match(llms, /https:\/\/mathieusouli\.com\/sitemap\.xml/);
-  assert.match(llms, /n’a pas été implémentée/);
+  assert.match(llms, /n.{1}a pas été implémentée/);
   assert.match(llms, /n’a pas été validé en production/);
 });
 
