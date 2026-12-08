@@ -183,11 +183,12 @@ export default function HighlightsCarousel({
             <button
               type="button"
               onClick={() => {
-                setIsManuallyPaused((paused) => !paused);
+                const paused = isManuallyPaused || isFocusPaused;
+                setIsManuallyPaused(!paused);
                 setIsFocusPaused(false);
               }}
               aria-label={pauseLabel}
-              aria-pressed={isManuallyPaused}
+              aria-pressed={isManuallyPaused || isFocusPaused}
               className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-white/10 px-3 py-1 text-xs text-offwhite/60 transition-colors hover:border-ndvi/40 hover:text-ndvi focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ndvi"
             >
               {isManuallyPaused || isFocusPaused ? (
