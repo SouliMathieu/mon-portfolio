@@ -2,7 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /api/
-Disallow: /_next/
 
 # Content Signals : autoriser l'indexation et l'utilisation en contexte IA,
 # sans autoriser l'entraînement ou le fine-tuning des modèles.

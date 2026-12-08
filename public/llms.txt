@@ -16,6 +16,8 @@ Le site présente son parcours, ses compétences, ses projets, ses certification
 - [Projects](https://mathieusouli.com/en/projects): public project catalogue.
 - [Contact](https://mathieusouli.com/fr/contact): coordonnées professionnelles.
 - [Contact in English](https://mathieusouli.com/en/contact): professional contact details.
+- [CV en français](https://mathieusouli.com/cv/fr): version PDF du CV.
+- [CV in English](https://mathieusouli.com/cv/en): English PDF CV.
 - [Mentions légales et confidentialité](https://mathieusouli.com/fr/legal): informations relatives au site et aux demandes de contact.
 
 ## Profils professionnels

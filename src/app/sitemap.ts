@@ -27,6 +27,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/legal", priority: 0.2, changeFrequency: "yearly" as const },
   ];
 
+  const documentEntries: MetadataRoute.Sitemap = [
+    { url: absoluteUrl("/cv/fr"), changeFrequency: "yearly", priority: 0.6 },
+    { url: absoluteUrl("/cv/en"), changeFrequency: "yearly", priority: 0.6 },
+  ];
+
   const staticEntries: MetadataRoute.Sitemap = locales.flatMap((locale) =>
     publicPaths.map((page) => ({
       url: absoluteUrl(localizedPath(locale, page.path)),
@@ -55,7 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })
     );
 
-    return [...staticEntries, ...projectEntries];
+    return [...staticEntries, ...projectEntries, ...documentEntries];
   } catch (error) {
     // Les pages principales restent découvrables même si la base est momentanément indisponible.
     console.error("Impossible de charger les projets du sitemap :", error);

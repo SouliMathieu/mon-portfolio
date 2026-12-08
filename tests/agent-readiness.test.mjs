@@ -12,6 +12,7 @@ test("le sitemap dynamique liste les pages publiques FR/EN et les projets", asyn
   assert.match(source, /prisma\.project\.findMany/);
   assert.match(source, /alternates: \{ languages:/);
   assert.match(source, /force-dynamic/);
+  assert.match(source, /absoluteUrl\("\/cv\/fr"\)/);
 });
 
 test("robots.txt déclare le sitemap, les Content Signals et protège les routes privées", async () => {
@@ -20,6 +21,7 @@ test("robots.txt déclare le sitemap, les Content Signals et protège les routes
   assert.match(robots, /Content-Signal: search=yes, ai-input=yes, ai-train=no/);
   assert.match(robots, /Disallow: \/admin/);
   assert.match(robots, /Disallow: \/api\//);
+  assert.doesNotMatch(robots, /Disallow: \/_next\//);
 });
 
 test("llms.txt respecte une structure Markdown et ne confond pas prototype et production", async () => {
