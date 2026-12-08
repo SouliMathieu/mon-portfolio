@@ -14,7 +14,7 @@ export default async function AdminProjectsPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-4 sm:mb-8 sm:items-center">
         <div>
           <h1 className="font-[var(--font-space-grotesk)] text-2xl text-[#F4F6F8] mb-1">
             Projets
@@ -25,7 +25,7 @@ export default async function AdminProjectsPage() {
         </div>
         <Link
           href="/admin/projects/new"
-          className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#4DFFA0] text-[#1B2838] text-sm font-semibold hover:opacity-90 transition-opacity"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#4DFFA0] px-4 py-2.5 text-sm font-semibold text-[#1B2838] transition-opacity hover:opacity-90 sm:w-auto"
         >
           <Plus size={16} />
           Nouveau projet
