@@ -21,8 +21,8 @@ test("le positionnement ne présente pas Mathieu comme diplômé", async () => {
   const en = JSON.parse(await read("../messages/en.json"));
   assert.equal(fr.hero.role, "Élève-ingénieur en Géoinformation · GeoAI & Data Spatiale");
   assert.match(en.hero.role, /Engineering Student/);
-  assert.match(fr.hero.availability, /février 2027/);
-  assert.match(en.hero.availability, /February 2027/);
+  assert.match(fr.hero.availability_detail, /février 2027/);
+  assert.match(en.hero.availability_detail, /February 2027/);
   assert.doesNotMatch(fr.about.bio, /stage PFA/i);
 });
 
@@ -54,12 +54,41 @@ test("les cours courts sont repliés et les certificats groupés par programme",
   assert.match(component, /Preparing for Google Cloud Certification/);
 });
 
-test("les CV utilisent des URL internes remplaçables et non un lien Cloudinary codé dans le composant", async () => {
+test("le CV s'ouvre en aperçu modal, avec nouvel onglet et téléchargement facultatif", async () => {
   const banner = await read("../src/components/sections/AvailabilityBanner.tsx");
+  const preview = await read("../src/components/sections/CvPreviewButton.tsx");
   const route = await read("../src/app/cv/[locale]/route.ts");
-  assert.match(banner, /\/cv\/\$\{locale\}/);
-  assert.match(route, /getCvUrls/);
-  assert.doesNotMatch(banner, /res\.cloudinary\.com/);
+  const hero = await read("../src/components/sections/Hero.tsx");
+  const about = await read("../src/app/[locale]/about/page.tsx");
+  const proxy = await read("../src/proxy.ts");
+  const fr = JSON.parse(await read("../messages/fr.json"));
+  const en = JSON.parse(await read("../messages/en.json"));
+
+  assert.ok(!banner.includes("cta_cv"));
+  assert.ok(!banner.includes("cta_contact"));
+  assert.ok(!banner.includes("/cv/"));
+  assert.ok(preview.includes("<iframe"));
+  assert.ok(preview.includes("createPortal"));
+  assert.ok(preview.includes("cvUrl ="));
+  assert.ok(preview.includes("download=1"));
+  assert.ok(preview.includes('target="_blank"'));
+  assert.ok(route.includes("cloudinary.api.resource"));
+  assert.ok(proxy.includes('pathname.startsWith("/cv/")'));
+  assert.ok(proxy.includes("return NextResponse.next()"));
+  assert.ok(route.includes("Content-Disposition"));
+  assert.ok(route.includes('shouldDownload ? "attachment" : "inline"'));
+  assert.ok(route.includes('"public", "documents"'));
+  assert.ok(hero.includes("<AvailabilityBanner />"));
+  assert.ok(hero.includes("<CvPreviewButton locale={locale} />"));
+  assert.ok(hero.indexOf("<AvailabilityBanner") < hero.indexOf("<CvPreviewButton"));
+  assert.ok(!about.includes("AvailabilityBanner"));
+  assert.equal(fr.hero.cta_cv, "Voir mon CV");
+  assert.equal(en.hero.cta_cv, "View my CV");
+
+  const cvFr = await readFile(new URL("../public/documents/cv-fr.pdf", import.meta.url));
+  const cvEn = await readFile(new URL("../public/documents/cv-en.pdf", import.meta.url));
+  assert.equal(cvFr.subarray(0, 5).toString(), "%PDF-");
+  assert.equal(cvEn.subarray(0, 5).toString(), "%PDF-");
 });
 
 test("les notifications du formulaire de contact utilisent la nouvelle adresse", async () => {

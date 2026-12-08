@@ -11,10 +11,10 @@
     "tagline": "Géoinformation · SIG · Télédétection · Développement",
     "description": "Élève-ingénieur en géoinformation à la FST de Tanger (diplôme prévu en 2027), je m'intéresse aux SIG, à la télédétection, à la GeoAI et au développement d'applications. Je réalise également des missions freelance.",
     "cta_projects": "Voir mes projets",
-    "cta_cv": "Télécharger mon CV",
+    "cta_cv": "Voir mon CV",
     "cta_contact": "Me contacter",
-    "availability": "Disponible : stage de fin d'études, février 2027",
-    "availability_detail": "Stage PFE de 6 mois · Maroc ou France",
+    "availability": "Recherche un stage de fin d'études (PFE)",
+    "availability_detail": "6 mois · dès février 2027 · Maroc ou France",
     "stats": {
       "projects": "Projets présentés",
       "hackathons": "Hackathon",
@@ -26,7 +26,14 @@
       "gis": "Géomatique & SIG",
       "geoai": "GeoAI & Data Science",
       "satellite": "Satellites & Imagerie"
-    }
+    },
+    "cv_preview_title": "Mon CV",
+    "cv_preview_subtitle": "Consultation en ligne",
+    "cv_download": "Télécharger le CV",
+    "cv_new_tab": "Ouvrir dans un nouvel onglet",
+    "cv_new_tab_short": "Nouvel onglet",
+    "cv_close": "Fermer l'aperçu",
+    "cv_preview_hint": "Le CV est consultable directement ici. Vous pouvez aussi l'ouvrir dans un nouvel onglet ou le télécharger."
   },
   "about": {
     "title": "À propos",
