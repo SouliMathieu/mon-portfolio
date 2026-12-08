@@ -160,7 +160,7 @@ export default function SkillBlockCard({ block }: SkillBlockCardProps) {
 
             {editingBlock ? (
               <div className="space-y-3">
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                   <input
                     value={titleFr}
                     onChange={(e) => setTitleFr(e.target.value)}
@@ -174,7 +174,7 @@ export default function SkillBlockCard({ block }: SkillBlockCardProps) {
                     className={inputClass}
                   />
                 </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                   <textarea
                     value={descriptionFr}
                     onChange={(e) => setDescriptionFr(e.target.value)}
