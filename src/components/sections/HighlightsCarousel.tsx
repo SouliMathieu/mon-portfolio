@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -29,6 +29,7 @@ export default function HighlightsCarousel({
   const [isFocusPaused, setIsFocusPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isDocumentVisible, setIsDocumentVisible] = useState(true);
+  const pointerInteraction = useRef(false);
   const shouldReduceMotion = useReducedMotion();
   const isFrench = locale === "fr";
 
@@ -109,7 +110,11 @@ export default function HighlightsCarousel({
       aria-live="off"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      onFocusCapture={() => setIsFocusPaused(true)}
+      onPointerDownCapture={() => { pointerInteraction.current = true; }}
+      onPointerUpCapture={() => { pointerInteraction.current = false; }}
+      onFocusCapture={() => {
+        if (!pointerInteraction.current) setIsFocusPaused(true);
+      }}
       onBlurCapture={handleFocusLeave}
     >
       <div className="flex items-center gap-2 sm:gap-4">
