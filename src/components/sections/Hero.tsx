@@ -78,7 +78,7 @@ export default function Hero({
   };
 
   return (
-    <section className="flex min-h-[calc(100vh-5rem)] w-full items-center px-4 py-10 sm:px-6 sm:py-12 md:px-10 lg:px-12 xl:px-20 2xl:px-24">
+    <section className="flex min-h-[calc(100vh-5rem)] w-full min-w-0 flex-1 items-center px-4 py-10 sm:px-6 sm:py-12 md:px-10 lg:w-auto lg:px-12 xl:px-20 2xl:px-24">
       <motion.div
         className="w-full max-w-xl min-w-0"
         variants={container}
