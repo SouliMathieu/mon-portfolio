@@ -150,7 +150,7 @@ export default function Certifications({
                     exit={shouldReduceMotion ? undefined : { opacity: 0, y: 8 }}
                     transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
                   >
-                    <Card className="flex h-full items-start gap-3">
+                    <Card className="flex h-full min-w-0 items-start gap-3 !p-4 sm:!p-6">
                       {cert.fileUrl ? (
                         <a
                           href={cert.fileUrl}
