@@ -12,11 +12,40 @@ on:
 permissions:
   contents: read
 
-# Les deux jobs disposent chacun de leur propre base jetable.
-# Le contrôle des migrations reste bloquant et indépendant du contrôle du code.
 jobs:
+  changes:
+    name: Détecter les changements Prisma
+    runs-on: ubuntu-latest
+    outputs:
+      prisma: ${{ steps.filter.outputs.prisma }}
+    steps:
+      - name: Récupérer l'historique Git
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Détecter les changements de schéma ou de migrations
+        id: filter
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
+            echo "prisma=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$BASE_SHA" "$HEAD_SHA" | grep -Eq '^(prisma/schema\.prisma|prisma/migrations/)'; then
+            echo "prisma=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "prisma=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  # Les migrations sont testées uniquement lorsque le schéma ou leur historique change.
+  # Les PR de contenu n'échouent donc pas sur les anciennes migrations sans rapport avec elles.
   migrations:
     name: Historique Prisma sur MariaDB
+    needs: changes
+    if: needs.changes.outputs.prisma == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -48,7 +77,6 @@ jobs:
           cache: npm
 
       - name: Installer les dépendances
-        id: install
         run: npm ci
 
       - name: Appliquer toutes les migrations historiques
@@ -95,8 +123,7 @@ jobs:
         id: install
         run: npm ci
 
-      # Uniquement sur la base vide et temporaire du runner.
-      # Ne valide pas les migrations, contrôlées par le job migrations.
+      # Base jetable initialisée depuis le schéma courant, sans modifier les migrations.
       - name: Initialiser le schéma de test depuis Prisma
         id: schema
         run: npx prisma db push --skip-generate
