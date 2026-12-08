@@ -73,6 +73,19 @@ export default async function LocaleLayout({
         ? "Geoinformation engineering student"
         : "Élève-ingénieur en géoinformation",
       sameAs: SITE_SOCIALS,
+      affiliation: {
+        "@type": "EducationalOrganization",
+        "@id": "https://fstt.ac.ma/#organization",
+        name: "Faculté des Sciences et Techniques de Tanger",
+        url: "https://fstt.ac.ma/",
+        telephone: "05 39 39 39 54/55",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Ancienne route de l'aéroport, km 10, Ziaten, BP 416",
+          addressLocality: "Tanger",
+          addressCountry: "MA",
+        },
+      },
       knowsAbout: [
         "Geographic information systems",
         "Remote sensing",
