@@ -65,6 +65,7 @@ export default function HighlightsCarousel({
     return () => window.clearInterval(timer);
   }, [
     highlights.length,
+    index,
     shouldReduceMotion,
     isManuallyPaused,
     isFocusPaused,
