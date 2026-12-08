@@ -98,7 +98,8 @@ export default function Header({ locale }: Props) {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.25, ease: 'easeInOut' }}
-            id="mobile-navigation"\n            className="max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-white/5 bg-[#1B2838]/95 md:hidden"
+            id="mobile-navigation"
+            className="max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-white/5 bg-[#1B2838]/95 md:hidden"
           >
             <div className="flex flex-col gap-1 px-6 py-4">
               {links.map((link) => (
