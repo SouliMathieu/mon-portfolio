@@ -28,7 +28,9 @@ export default function HighlightsCarousel({
   const [isManuallyPaused, setIsManuallyPaused] = useState(false);
   const [isFocusPaused, setIsFocusPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
-  const [isDocumentVisible, setIsDocumentVisible] = useState(true);
+  const [isDocumentVisible, setIsDocumentVisible] = useState(
+    () => typeof document === "undefined" || document.visibilityState === "visible"
+  );
   const pointerInteraction = useRef(false);
   const shouldReduceMotion = useReducedMotion();
   const isFrench = locale === "fr";
@@ -38,7 +40,6 @@ export default function HighlightsCarousel({
       setIsDocumentVisible(document.visibilityState === "visible");
     };
 
-    updateVisibility();
     document.addEventListener("visibilitychange", updateVisibility);
     return () => {
       document.removeEventListener("visibilitychange", updateVisibility);
@@ -71,10 +72,6 @@ export default function HighlightsCarousel({
     isDocumentVisible,
   ]);
 
-  useEffect(() => {
-    setIndex((current) => (highlights.length ? current % highlights.length : 0));
-  }, [highlights.length]);
-
   if (!highlights || highlights.length === 0) {
     return null;
   }
@@ -83,7 +80,7 @@ export default function HighlightsCarousel({
   const current = highlights[currentIndex];
 
   const goPrev = () => {
-    setIndex((value) => (value === 0 ? highlights.length - 1 : value - 1));
+    setIndex((value) => ((value % highlights.length) - 1 + highlights.length) % highlights.length);
   };
 
   const goNext = () => {
