@@ -115,14 +115,15 @@ export default function CertificationForm({
       </div>
 
       <div>
-        <label className={labelClass}>Organisme</label>
+        <label className={labelClass}>Programme / organisme</label>
         <input
           value={issuer}
           onChange={(e) => setIssuer(e.target.value)}
-          placeholder="ex: Amazon Web Services, Google, ESA..."
+          placeholder="ex. Coursera · University of Toronto / Esri — GIS, Mapping, and Spatial Analysis"
           required
           className={inputClass}
         />
+        <p className="mt-1 text-xs text-[#F4F6F8]/40">Utilise le même libellé pour tous les cours d’un même programme. Pour la spécialisation GIS, indique Coursera · University of Toronto / Esri ; ne renseigne pas Esri seul comme organisme de délivrance.</p>
       </div>
 
       <div className="grid grid-cols-2 gap-4">

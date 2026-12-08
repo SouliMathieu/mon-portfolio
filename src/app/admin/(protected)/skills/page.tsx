@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import SkillBlockCard from "@/components/admin/skills/SkillBlockCard";
 import CreateSkillBlockForm from "@/components/admin/skills/CreateSkillBlockForm";
+import ApplyRecommendedSkillsButton from "@/components/admin/skills/ApplyRecommendedSkillsButton";
 
 export default async function AdminSkillsPage() {
   const skillBlocks = await prisma.skillBlock.findMany({
@@ -16,6 +17,8 @@ export default async function AdminSkillsPage() {
       <p className="font-[var(--font-ibm-plex-mono)] text-xs text-[#4DFFA0] mb-8">
         {skillBlocks.length} blocs
       </p>
+
+      <ApplyRecommendedSkillsButton />
 
       <div className="space-y-4">
         {skillBlocks.map((block) => (

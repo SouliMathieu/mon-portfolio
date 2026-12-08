@@ -72,7 +72,7 @@ function CvUploadField({
 
         {hasFile && !file && (
           <a
-            href={`${fileUrl}?t=${Date.now()}`}
+            href={fileUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="p-2 rounded-lg text-[#F4F6F8]/60 hover:bg-white/5 hover:text-[#F4F6F8] transition-colors shrink-0"
@@ -299,14 +299,14 @@ export default function AboutForm({ initialData }: AboutFormProps) {
           <CvUploadField
             label="CV (FR)"
             hasFile={initialData.hasCvFr}
-            fileUrl="/documents/cv-fr.pdf"
+            fileUrl="/cv/fr"
             file={cvFrFile}
             onChange={setCvFrFile}
           />
           <CvUploadField
             label="CV (EN)"
             hasFile={initialData.hasCvEn}
-            fileUrl="/documents/cv-en.pdf"
+            fileUrl="/cv/en"
             file={cvEnFile}
             onChange={setCvEnFile}
           />

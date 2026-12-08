@@ -65,7 +65,7 @@ export default function TechnologyRow({ technology }: TechnologyRowProps) {
         >
           {[1, 2, 3, 4, 5].map((lvl) => (
             <option key={lvl} value={lvl}>
-              Niveau {lvl}
+              {lvl === 1 ? "Notions" : `Niveau ${lvl}`}
             </option>
           ))}
         </select>
@@ -99,7 +99,7 @@ export default function TechnologyRow({ technology }: TechnologyRowProps) {
       <div className="flex items-center gap-3">
         <span className="text-sm text-[#F4F6F8]">{technology.name}</span>
         <span className="text-xs text-[#4DFFA0] font-[var(--font-ibm-plex-mono)]">
-          Niveau {technology.level}
+          {technology.level === 1 ? "Notions" : `Niveau ${technology.level}`}
         </span>
       </div>
 

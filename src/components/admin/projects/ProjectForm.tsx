@@ -24,9 +24,14 @@ type ProjectFormProps = {
 };
 
 const CATEGORY_OPTIONS = [
-  { fr: "GeoAI", en: "GeoAI" }, { fr: "SIG", en: "GIS" },
-  { fr: "Web", en: "Web" }, { fr: "Mobile", en: "Mobile" },
-  { fr: "Desktop", en: "Desktop" }, { fr: "Télédétection", en: "Remote Sensing" },
+  { fr: "GeoAI", en: "GeoAI" },
+  { fr: "SIG", en: "GIS" },
+  { fr: "SIG & Plugins QGIS", en: "GIS & QGIS Plugins" },
+  { fr: "Télédétection", en: "Remote Sensing" },
+  { fr: "Data & IA", en: "Data & AI" },
+  { fr: "Web", en: "Web" },
+  { fr: "Mobile", en: "Mobile" },
+  { fr: "Desktop", en: "Desktop" },
 ];
 
 export default function ProjectForm({ mode, technologies, initialData, onSubmitAction }: ProjectFormProps) {

@@ -5,6 +5,7 @@ import Certifications from "@/components/sections/Certifications";
 import Services from "@/components/sections/Services";
 import ContactInfo from "@/components/sections/ContactInfo";
 import ContactForm from "@/components/sections/ContactForm";
+import AvailabilityBanner from "@/components/sections/AvailabilityBanner";
 
 type Highlight = { title: string; period: string; description: string };
 export const dynamic = "force-dynamic";
@@ -46,11 +47,15 @@ export default async function AboutPage({
 
   return (
     <main className="relative min-h-screen px-8 md:px-16 lg:px-24 py-24">
+      <div className="max-w-5xl mx-auto mb-12">
+        <AvailabilityBanner locale={locale} />
+      </div>
       <AboutBio title={title} bio={bio} photoUrl={about?.photoUrl ?? null} />
       <HighlightsCarousel highlights={highlights} />
       <Certifications
         certifications={certificationItems}
         heading="Certifications"
+        locale={locale}
       />
       <Services
         services={serviceItems}

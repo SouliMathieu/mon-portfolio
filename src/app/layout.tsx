@@ -21,9 +21,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mathieu Souli — Ingénieur Géoinformation & GeoAI",
+  title: "Mathieu Souli — Élève-ingénieur en Géoinformation | GeoAI & Data Spatiale",
   description:
-    "Portfolio de Mathieu Souli — GeoAI, Big Data Spatial, télédétection et développement full stack.",
+    "Portfolio de Mathieu Souli, élève-ingénieur en géoinformation à la FST de Tanger (diplôme prévu en 2027), spécialisé en SIG, télédétection, GeoAI et développement.",
 };
 
 export default function RootLayout({

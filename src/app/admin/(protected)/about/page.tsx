@@ -1,26 +1,15 @@
-import fs from "fs/promises";
-import path from "path";
 import { prisma } from "@/lib/prisma";
 import AboutForm from "@/components/admin/about/AboutForm";
+import { cvExists, CV_FR_PUBLIC_ID, CV_EN_PUBLIC_ID } from "@/lib/cloudinary";
 
 type HighlightItem = { title: string; period: string; description: string };
-
-async function fileExists(filePath: string) {
-  try {
-    await fs.access(filePath);
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 export default async function AdminAboutPage() {
   const about = await prisma.aboutContent.findFirst();
 
-  const documentsDir = path.join(process.cwd(), "public", "documents");
   const [hasCvFr, hasCvEn] = await Promise.all([
-    fileExists(path.join(documentsDir, "cv-fr.pdf")),
-    fileExists(path.join(documentsDir, "cv-en.pdf")),
+    cvExists(CV_FR_PUBLIC_ID),
+    cvExists(CV_EN_PUBLIC_ID),
   ]);
 
   const initialData = {
